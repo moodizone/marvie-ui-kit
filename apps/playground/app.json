@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Marvie playground",
+    "slug": "marvie-playground",
+    "version": "0.0.0",
+    "scheme": "marvie-playground",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "web": { "output": "single" },
+    "plugins": ["expo-router"],
+    "extra": { "supportsRTL": true }
+  }
+}

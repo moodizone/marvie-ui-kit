@@ -1,65 +1,25 @@
 {
-  "main": "node_modules/expo/AppEntry.js",
-  "description": "<div>Marvie is your top-notch multipurpose UI kit with bright and friendly colors. Full-featured and handy. Trendy and eye-catching. Created with care of designers and users.</div>",
-  "version": "0.2.0",
+  "name": "marvie-ui-kit",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "eject": "expo eject",
-    "ios": "expo start --ios",
-    "publish": "npm run rollup && cd dist && npm publish --access public",
-    "rollup": "rm -rf dist & rollup -c",
-    "test": "jest --watchAll",
-    "web": "expo start --web"
-  },
-  "jest": {
-    "preset": "jest-expo"
-  },
-  "dependencies": {
-    "@expo/vector-icons": "^12.0.5",
-    "@react-navigation/bottom-tabs": "^6.0.5",
-    "@react-navigation/native": "^6.0.2",
-    "@react-navigation/native-stack": "^6.1.0",
-    "expo": "~42.0.1",
-    "expo-asset": "~8.3.2",
-    "expo-constants": "~11.0.1",
-    "expo-font": "~9.2.1",
-    "expo-linking": "~2.3.1",
-    "expo-splash-screen": "~0.11.2",
-    "expo-status-bar": "~1.0.4",
-    "expo-web-browser": "~9.2.0",
-    "i18n-js": "^3.8.0",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-native": "https://github.com/expo/react-native/archive/sdk-42.0.0.tar.gz",
-    "react-native-gesture-handler": "~1.10.2",
-    "react-native-reanimated": "^2.2.3",
-    "react-native-safe-area-context": "3.2.0",
-    "react-native-screens": "^3.10.1",
-    "react-native-web": "~0.13.12"
-  },
-  "peerDependencies": {
-    "react": ">=16.8.0",
-    "react-dom": ">=16.8.0"
+    "playground": "bun run --cwd apps/playground start",
+    "registry:build": "shadcn build",
+    "registry:serve": "bun run registry:build && python3 -m http.server 4874 --bind 127.0.0.1 --directory public",
+    "typecheck": "bun run --cwd apps/playground typecheck",
+    "test": "bun run --cwd apps/playground test",
+    "lint": "biome check .",
+    "format": "biome check --write ."
   },
   "devDependencies": {
-    "@babel/core": "^7.9.0",
-    "@react-native-community/eslint-config": "^3.0.1",
-    "@rollup/plugin-babel": "^5.3.0",
-    "@rollup/plugin-commonjs": "^21.0.1",
-    "@types/i18n-js": "^3.8.2",
-    "@types/react": "~16.9.35",
-    "@types/react-native": "~0.63.2",
-    "@typescript-eslint/parser": "^5.2.0",
-    "eslint": "^8.1.0",
-    "eslint-config-prettier": "^8.3.0",
-    "jest-expo": "~41.0.0-beta.0",
-    "prettier": "^2.4.1",
-    "rollup": "^2.60.1",
-    "rollup-plugin-copy": "^3.4.0",
-    "rollup-plugin-terser": "^7.0.2",
-    "rollup-plugin-typescript2": "^0.31.1",
-    "typescript": "~4.0.0"
-  },
-  "private": true
+    "@biomejs/biome": "2.6.12",
+    "shadcn": "4.24.1"
+  }
 }

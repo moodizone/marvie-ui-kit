@@ -1,0 +1,16 @@
+marvie-ui-kit
+Code: MIT, see LICENSE.
+
+Visual design
+-------------
+The colours, spacing and component appearance are adapted from
+"Marvie iOS UI Kit Dark theme" by Toma Li
+https://www.figma.com/community/file/827876058453173134
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: the design was re-implemented as React Native components, with
+theme tokens, right-to-left layout and accessibility support added.
+
+None of the artwork, characters, photos or brand logos from the design file
+are included in this repository's current source.

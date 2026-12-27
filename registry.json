@@ -1,0 +1,81 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "marvie",
+  "homepage": "https://github.com/moodizone/marvie-ui-kit",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Marvie theme",
+      "description": "Light and dark colours, radius, type and shadow tokens for Uniwind.",
+      "dependencies": ["uniwind", "tailwindcss"],
+      "files": [
+        {
+          "path": "registry/theme/marvie-theme.css",
+          "type": "registry:file",
+          "target": "@lib/marvie-theme.css"
+        }
+      ],
+      "css": {
+        "@import \"./lib/marvie-theme.css\"": {}
+      },
+      "docs": "Your global CSS file needs `@import 'tailwindcss';` and `@import 'uniwind';` above the Marvie import, and must sit next to your `lib` folder. Metro needs `withUniwindConfig`: https://docs.uniwind.dev/quickstart"
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn helper",
+      "description": "Joins class names and lets later ones win.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-theme-color",
+      "type": "registry:lib",
+      "title": "useThemeColors",
+      "description": "Reads theme colours for SVG charts and follows theme changes.",
+      "dependencies": ["uniwind"],
+      "files": [
+        {
+          "path": "registry/lib/use-theme-color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Primary (gradient), secondary and ghost buttons with optional icons.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "ring-progress",
+      "type": "registry:component",
+      "title": "Ring progress",
+      "description": "One or more animated progress rings around a centre slot.",
+      "registryDependencies": ["@marvie/utils", "@marvie/use-theme-color"],
+      "files": [
+        {
+          "path": "registry/charts/ring-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/ring-progress.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    }
+  ]
+}

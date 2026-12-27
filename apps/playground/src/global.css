@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "uniwind";
+@import "../../../registry/theme/marvie-theme.css";
+
+/* Uniwind only scans this folder by default; the components live outside it. */
+@source "../../../registry";

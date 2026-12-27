@@ -1,0 +1,15 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "types": ["expo/types", "jest", "node"],
+    "paths": {
+      "@/lib/*": ["../../registry/lib/*"],
+      "@/components/ui/*": ["../../registry/ui/*"],
+      "@/components/charts/*": ["../../registry/charts/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "../../registry/**/*.ts", "../../registry/**/*.tsx"]
+}

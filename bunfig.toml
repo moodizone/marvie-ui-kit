@@ -1,0 +1,3 @@
+# React Native tooling expects one flat node_modules at the repo root.
+[install]
+linker = "hoisted"
