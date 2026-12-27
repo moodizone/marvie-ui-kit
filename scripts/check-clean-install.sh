@@ -7,8 +7,7 @@
 set -euo pipefail
 
 SDK=58
-README_PORT=4874
-PORT=${PORT:-$README_PORT}
+PORT=${PORT:-4874}
 root=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/marvie-clean-XXXXXX")
 app=$work/app
@@ -50,7 +49,9 @@ step 'Set it up as the README says'
 touch src/global.css
 { readme_block css; cat src/global.css; } >src/global.css.new && mv src/global.css.new src/global.css
 readme_block js >metro.config.js
-readme_block json | sed "s/:$README_PORT/:$PORT/" >components.json
+# The README names the published registry, or the local one before the launch. Test this copy instead.
+readme_block json | sed -E "s#\"@marvie\": \"[^\"]+\"#\"@marvie\": \"http://localhost:$PORT/r/{name}.json\"#" >components.json
+grep -q "localhost:$PORT" components.json
 
 step 'Add every item'
 mapfile -t items < <(read_json registry.json "r.items.map((item) => '@marvie/' + item.name).join('\n')")

@@ -2,6 +2,7 @@ node_modules/
 .expo/
 dist/
 public/r/
+/site/
 coverage/
 *.tsbuildinfo
 expo-env.d.ts

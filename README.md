@@ -3,9 +3,14 @@
 React Native components for Expo, copied into your app as source code, like shadcn/ui. Light and dark
 themes and right-to-left layout are built in.
 
-> **Status: early rebuild.** The registry is not published yet, so the commands below only work with
-> the kit running on your own computer. Tested on Android; not yet on iOS. The 2022 version is in this
-> repository's history.
+![Screens built with the kit, in light and dark](docs/screens.png)
+
+> **Status: not published yet.** Until it is, the commands below only work with the kit running on your
+> own computer (`bun run registry:serve`). Most components were tested on an Android phone. The charts,
+> `calendar`, `waveform` and the newest small parts were only tested in a browser so far, and nothing was
+> tested on iOS. The 2022 version is in this repository's history.
+
+[`expo-show-case`](https://github.com/moodizone/expo-show-case) is a complete app built with it.
 
 ## Components
 
@@ -88,43 +93,40 @@ CSS imports and `className` on first run.
 
 The theme is now `src/lib/marvie-theme.css`. Edit it freely: adding more components does not touch it.
 
-## Work on the kit
+## Make it yours
 
-Use Node 24 (`nvm use`) and [Bun](https://bun.sh).
+Every component is a file in your app, so change whatever you like. For colours, edit
+`src/lib/marvie-theme.css`. Each variable has a light and a dark value:
 
-```sh
-bun install
-bun run playground       # the demo app
-bun run registry:serve   # builds the registry and serves it on port 4874
-bun run typecheck && bun run lint && bun run test
-bun run check:clean-install   # installs every item into a new Expo app and type-checks it
+```css
+@variant light {
+  --color-primary: #3dd598;
+  --color-primary-start: #40df9f; /* buttons fade from this colour */
+  --color-primary-end: #3ed598; /* to this one */
+  --color-primary-foreground: #ffffff;
+}
 ```
 
-CI runs the same four checks on every pull request.
+Charts take their colours from `--color-chart-1` to `--color-chart-5`. All components also accept
+`className`, and what you pass wins over the component's own classes.
 
-| Folder             | Contents                                      |
-| ------------------ | --------------------------------------------- |
-| `registry.json`    | the list of installable items                 |
-| `registry/`        | component source, which is what users receive |
-| `apps/playground/` | Expo app with a page for every component      |
+### Accessibility
 
-Rules for `registry.json`, each learned from a failure:
+Controls have names, roles and states for screen readers, and small ones have a larger touch area.
+Charts are read out as text. Two things to know:
 
-- Ship theme variables in `marvie-theme.css`, never in `cssVars` or nested `css`. The CLI writes both in
-  a form that leaves colours wrong on native without an error.
-- Do not list packages that Expo pins (such as `react-native-svg`) in `dependencies`. The CLI installs
-  their newest version instead of the one the SDK supports. Put the `npx expo install` line in `docs`.
-- List every `@/…` import in `registryDependencies` with its `@marvie/` name.
-- Do not make components depend on `@marvie/theme`, or users who edited their theme are asked to
-  overwrite it each time.
+- **Contrast:** the default colours follow the design, and its white text on green is only about 1.9:1.
+  Set `--color-primary-foreground: #1a3b34` for text that is easy to read.
+- Listening to the components with TalkBack and VoiceOver has not been done yet.
 
-Rules for components, so that they work in right-to-left apps:
+### Right to left
 
-- Use `ps-`, `me-`, `start-` and `text-start`, never `pl-`, `mr-`, `left-` and `text-left`.
-- Do not move things sideways with `translate-x`: it does not turn around. Animate `start` instead.
-- Text inputs need `android:rtl:text-right` as well as `text-start`.
-- Draw SVG charts from left to right and turn the whole drawing around with `rtl:-scale-x-100`. Labels
-  and touch areas are normal views, which turn around by themselves.
+Nothing to set up: the components follow the direction of the phone. In a browser React Native does not
+know the direction, so pass `rtl` to `SideMenu` and `Carousel` there.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for running the playground and adding a component.
 
 ## Credits
 

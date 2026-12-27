@@ -14,6 +14,7 @@
     "playground": "bun run --cwd apps/playground start",
     "registry:build": "shadcn build",
     "registry:serve": "bun run registry:build && python3 -m http.server 4874 --bind 127.0.0.1 --directory public",
+    "site:build": "bash scripts/build-site.sh",
     "typecheck": "bun run --cwd apps/playground typecheck",
     "test": "bun run --cwd apps/playground test",
     "lint": "biome check .",
