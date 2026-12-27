@@ -1,6 +1,13 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, type ScrollViewProps, View } from 'react-native';
+import { type ComponentRef, type ReactNode, useRef } from 'react';
+import {
+  I18nManager,
+  Platform,
+  Pressable,
+  ScrollView,
+  type ScrollViewProps,
+  View,
+} from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
@@ -55,6 +62,38 @@ export type ChipsProps<Value extends string = string> = Omit<ScrollViewProps, 'c
   variant?: 'default' | 'pill' | 'tile';
 };
 
+function isRightToLeft(list: ComponentRef<typeof ScrollView>) {
+  if (Platform.OS !== 'web') return I18nManager.isRTL;
+  return getComputedStyle(list.getScrollableNode() as unknown as Element).direction === 'rtl';
+}
+
+/** Scrolls once, at the start, if the chosen option would be outside the screen. */
+function useStartAtChosen() {
+  const list = useRef<ComponentRef<typeof ScrollView>>(null);
+  const sizes = useRef<{ list?: number; content?: number; chip?: { x: number; width: number } }>(
+    {},
+  );
+  const done = useRef(false);
+
+  const measure = (measured: typeof sizes.current) => {
+    sizes.current = { ...sizes.current, ...measured };
+    const { chip, content, list: width } = sizes.current;
+    if (done.current || !list.current || !chip || !content || !width) return;
+    done.current = true;
+
+    const end = Math.max(content - width, 0);
+    const rightToLeft = isRightToLeft(list.current);
+    const start = rightToLeft ? end : 0;
+    if (chip.x >= start && chip.x + chip.width <= start + width) return;
+    const x = Math.min(Math.max(chip.x + chip.width / 2 - width / 2, 0), end);
+    // In right-to-left pages, browsers count from the right edge, with negative numbers.
+    const offset = Platform.OS === 'web' && rightToLeft ? x - end : x;
+    list.current.scrollTo({ x: offset, animated: false });
+  };
+
+  return { list, measure };
+}
+
 /** One choice out of a few, in a row that scrolls sideways. */
 export function Chips<Value extends string = string>({
   className,
@@ -65,6 +104,8 @@ export function Chips<Value extends string = string>({
   variant = 'default',
   ...props
 }: ChipsProps<Value>) {
+  const { list, measure } = useStartAtChosen();
+
   return (
     <ScrollView
       accessibilityRole="radiogroup"
@@ -78,6 +119,9 @@ export function Chips<Value extends string = string>({
       )}
       horizontal
       keyboardShouldPersistTaps="handled"
+      onContentSizeChange={(content) => measure({ content })}
+      onLayout={(event) => measure({ list: event.nativeEvent.layout.width })}
+      ref={list}
       showsHorizontalScrollIndicator={false}
       {...props}
     >
@@ -91,6 +135,7 @@ export function Chips<Value extends string = string>({
             accessibilityRole="radio"
             accessibilityState={{ checked: selected }}
             className={cn(chipVariants({ variant, selected, tone: option.tone ?? 'muted' }))}
+            onLayout={selected ? (event) => measure({ chip: event.nativeEvent.layout }) : undefined}
             onPress={() => {
               if (!selected) onValueChange(option.value);
             }}

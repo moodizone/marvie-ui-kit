@@ -1013,6 +1013,206 @@
         }
       ],
       "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "calendar-dates",
+      "type": "registry:lib",
+      "title": "Calendar dates",
+      "description": "Works out the weeks of a month and the days of an event.",
+      "files": [
+        {
+          "path": "registry/lib/calendar-dates.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "waveform-samples",
+      "type": "registry:lib",
+      "title": "Waveform samples",
+      "description": "Turns a recording's samples into bars.",
+      "files": [
+        {
+          "path": "registry/lib/waveform-samples.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month with dots and lines for events. The week can start on any day.",
+      "registryDependencies": [
+        "@marvie/calendar-dates",
+        "@marvie/icons",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "waveform",
+      "type": "registry:ui",
+      "title": "Waveform",
+      "description": "A recording as a row of bars.",
+      "registryDependencies": [
+        "@marvie/use-theme-color",
+        "@marvie/utils",
+        "@marvie/waveform-samples"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/waveform.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "waveform-trimmer",
+      "type": "registry:ui",
+      "title": "Waveform trimmer",
+      "description": "Drag a window over a recording to crop or cut it.",
+      "registryDependencies": [
+        "@marvie/icons",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils",
+        "@marvie/waveform-samples"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/waveform-trimmer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-worklets react-native-gesture-handler\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "A number with a minus and a plus button.",
+      "registryDependencies": [
+        "@marvie/icon-button",
+        "@marvie/icons",
+        "@marvie/text",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "radio-list",
+      "type": "registry:ui",
+      "title": "Radio list",
+      "description": "Choose one from a few options.",
+      "registryDependencies": ["@marvie/icons", "@marvie/text", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/radio-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "Chat bubble",
+      "description": "One message in a conversation.",
+      "registryDependencies": ["@marvie/text", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/chat-bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars to show or to choose.",
+      "registryDependencies": ["@marvie/icons", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "For a list with nothing in it.",
+      "registryDependencies": ["@marvie/text", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "payment-card",
+      "type": "registry:ui",
+      "title": "Payment card",
+      "description": "A picture of a bank card.",
+      "registryDependencies": ["@marvie/text", "@marvie/tones", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/payment-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Where something is in a process, such as a delivery.",
+      "registryDependencies": ["@marvie/icons", "@marvie/text", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/steps.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:component",
+      "title": "Heatmap",
+      "description": "Squares that are darker for higher values.",
+      "registryDependencies": ["@marvie/use-theme-color", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/charts/heatmap.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/heatmap.tsx"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
     }
   ]
 }

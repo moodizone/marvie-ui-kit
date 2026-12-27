@@ -33,7 +33,7 @@ export function CommentField({
         <TextInput
           accessibilityLabel={label}
           className={cn(
-            'h-full flex-1 p-0 text-start font-sans text-foreground text-sm',
+            'h-full min-w-0 flex-1 p-0 text-start font-sans text-foreground text-sm',
             // Android aligns `start` by the language of the text, not by the direction of the app.
             'android:rtl:text-right',
             inputClassName,

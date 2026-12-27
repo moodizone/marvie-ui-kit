@@ -17,10 +17,18 @@ export type LegendProps = Omit<ViewProps, 'children'> & {
   items: LegendItem[];
   /** Rows under each other, or small dots next to each other. */
   variant?: 'list' | 'inline';
+  /** For a card that has another colour than usual. */
+  labelClassName?: string;
 };
 
 /** Explains the colours of a chart. */
-export function Legend({ className, items, variant = 'list', ...props }: LegendProps) {
+export function Legend({
+  className,
+  items,
+  labelClassName,
+  variant = 'list',
+  ...props
+}: LegendProps) {
   const colors = useThemeColors(items.map(({ color }, i) => color ?? chartColor(i)));
   const inline = variant === 'inline';
 
@@ -40,7 +48,10 @@ export function Legend({ className, items, variant = 'list', ...props }: LegendP
             style={{ backgroundColor: colors[i] }}
           />
           <Text
-            className={inline ? 'font-semibold' : 'shrink text-muted-foreground'}
+            className={cn(
+              inline ? 'font-semibold' : 'shrink text-muted-foreground',
+              labelClassName,
+            )}
             variant={inline ? 'caption' : 'small'}
           >
             {label}

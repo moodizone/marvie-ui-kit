@@ -59,6 +59,10 @@ export function ArrowIcon({ to = 'end', ...props }: IconProps & { to?: 'start' |
   );
 }
 
+export function CheckIcon(props: IconProps) {
+  return <Icon {...props}>{() => <Path d="M5 12.5l4.5 4.5L19 7.5" />}</Icon>;
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return <Icon {...props}>{() => <Path d="M7 9.5l5 5 5-5" />}</Icon>;
 }
@@ -69,6 +73,10 @@ export function ChevronIcon({ to = 'end', ...props }: IconProps & { to?: 'start'
       {() => <Path d={to === 'end' ? 'M9.5 6.5l5.5 5.5-5.5 5.5' : 'M14.5 6.5L9 12l5.5 5.5'} />}
     </Icon>
   );
+}
+
+export function CloseIcon(props: IconProps) {
+  return <Icon {...props}>{() => <Path d="M6 6l12 12M18 6L6 18" />}</Icon>;
 }
 
 export function CommentIcon(props: IconProps) {
@@ -85,6 +93,10 @@ export function CommentIcon(props: IconProps) {
       )}
     </Icon>
   );
+}
+
+export function CropIcon(props: IconProps) {
+  return <Icon {...props}>{() => <Path d="M6.5 2.5v15h15M2.5 6.5h15v15" />}</Icon>;
 }
 
 export function ExpandIcon(props: IconProps) {
@@ -143,9 +155,13 @@ export function LockIcon(props: IconProps) {
 export function PaperclipIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      {() => <Path d="M18 7.500V16a6 6 0 01-12 0V6.500a4 4 0 018 0V15a2 2 0 01-4 0V8" />}
+      {() => <Path d="M18 7.500V16a6 6 0 01-12 0V6.5a4 4 0 018 0V15a2 2 0 01-4 0V8" />}
     </Icon>
   );
+}
+
+export function MinusIcon(props: IconProps) {
+  return <Icon {...props}>{() => <Path d="M5 12h14" />}</Icon>;
 }
 
 export function PauseIcon(props: IconProps) {
@@ -223,7 +239,7 @@ export function UploadIcon(props: IconProps) {
       {(color) => (
         <>
           <Path
-            d="M9 10.500H7.500A2.5 2.5 0 005 13v5a2.5 2.5 0 002.5 2.500h9A2.5 2.5 0 0019 18v-5a2.5 2.5 0 00-2.5-2.500H15V14a3 3 0 01-6 0z"
+            d="M9 10.500H7.500A2.5 2.5 0 005 13v5a2.5 2.5 0 002.5 2.5h9A2.5 2.5 0 0019 18v-5a2.5 2.5 0 00-2.5-2.5H15V14a3 3 0 01-6 0z"
             fill={color}
             stroke="none"
           />

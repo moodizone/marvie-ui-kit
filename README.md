@@ -9,16 +9,17 @@ themes and right-to-left layout are built in.
 
 ## Components
 
-| Group       | Items                                                                                                                                                                                    |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Basics      | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet`                                                                                               |
-| Inputs      | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile`                                                                                                      |
-| Navigation  | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                                                                                                                      |
-| Lists       | `list-row` `contact-row`                                                                                                                                                                 |
-| Cards       | `promo-card` `action-card` `media-card` `media-row` `booked-card` `place-card` `hero-card` `post-card` `comment-field` `upload-card` `add-card`                                          |
-| Store       | `product-card` `product-banner` `cart-item` `cart-summary`                                                                                                                               |
-| Small parts | `like-button` `halo`                                                                                                                                                                     |
-| Charts      | `ring-progress` `donut-chart` `gauge` `progress-bar` `progress-stat` `line-chart` `bars` `stacked-bars` `range-bars` `diverging-bars` `pyramid-chart` `chart-card` `legend` `chart-plot` |
+| Group       | Items                                                                                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Basics      | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet`                                                                                                         |
+| Inputs      | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile` `stepper` `radio-list` `rating`                                                                                |
+| Navigation  | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                                                                                                                                |
+| Lists       | `list-row` `contact-row` `chat-bubble` `steps` `empty-state`                                                                                                                                       |
+| Cards       | `promo-card` `action-card` `media-card` `media-row` `booked-card` `place-card` `hero-card` `post-card` `comment-field` `upload-card` `add-card`                                                    |
+| Store       | `product-card` `product-banner` `cart-item` `cart-summary` `payment-card`                                                                                                                          |
+| Special     | `calendar` `waveform` `waveform-trimmer`                                                                                                                                                           |
+| Small parts | `like-button` `halo`                                                                                                                                                                               |
+| Charts      | `ring-progress` `donut-chart` `gauge` `progress-bar` `progress-stat` `line-chart` `bars` `stacked-bars` `range-bars` `diverging-bars` `pyramid-chart` `heatmap` `chart-card` `legend` `chart-plot` |
 
 ## Add it to an Expo app
 
@@ -79,8 +80,8 @@ React Native.
    ```
 
 6. Some components need something around your app, in `src/app/_layout.tsx`: `Sheet`, `TabBar` and
-   `SideMenu` need `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` needs
-   `GestureHandlerRootView` from `react-native-gesture-handler`.
+   `SideMenu` need `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` and
+   `WaveformTrimmer` need `GestureHandlerRootView` from `react-native-gesture-handler`.
 
 Start the app once before type-checking (`npx expo start`): Expo and Uniwind generate the types for
 CSS imports and `className` on first run.

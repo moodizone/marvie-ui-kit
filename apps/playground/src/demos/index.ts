@@ -27,6 +27,16 @@ import {
   StackedBarsDemo,
 } from './charts';
 import {
+  ChatBubbleDemo,
+  EmptyStateDemo,
+  HeatmapDemo,
+  PaymentCardDemo,
+  RadioListDemo,
+  RatingDemo,
+  StepperDemo,
+  StepsDemo,
+} from './extras';
+import {
   ChipsDemo,
   FieldDemo,
   OtpInputDemo,
@@ -39,6 +49,7 @@ import { BadgeDemo, ContactRowDemo, ListRowDemo } from './lists';
 import { HeaderDemo, RadialMenuDemo, SideMenuDemo, TabBarDemo } from './navigation';
 import { RingProgressDemo } from './ring-progress';
 import { SheetDemo } from './sheet';
+import { CalendarDemo, WaveformDemo, WaveformTrimmerDemo } from './special';
 import { CartItemDemo, CartSummaryDemo, ProductBannerDemo, ProductCardDemo } from './store';
 
 type DemoEntry = {
@@ -97,4 +108,15 @@ export const demos: Record<string, DemoEntry> = {
   'range-bars': { title: 'Range bars', Demo: RangeBarsDemo },
   'diverging-bars': { title: 'Diverging bars', Demo: DivergingBarsDemo },
   'pyramid-chart': { title: 'Pyramid chart', Demo: PyramidChartDemo },
+  heatmap: { title: 'Heatmap', Demo: HeatmapDemo },
+  calendar: { title: 'Calendar', Demo: CalendarDemo },
+  waveform: { title: 'Waveform', Demo: WaveformDemo },
+  'waveform-trimmer': { title: 'Waveform trimmer', Demo: WaveformTrimmerDemo },
+  stepper: { title: 'Stepper', Demo: StepperDemo },
+  'radio-list': { title: 'Radio list', Demo: RadioListDemo },
+  'chat-bubble': { title: 'Chat bubble', Demo: ChatBubbleDemo },
+  rating: { title: 'Rating', Demo: RatingDemo },
+  'empty-state': { title: 'Empty state', Demo: EmptyStateDemo },
+  'payment-card': { title: 'Payment card', Demo: PaymentCardDemo },
+  steps: { title: 'Steps', Demo: StepsDemo },
 };

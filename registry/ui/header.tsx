@@ -12,6 +12,8 @@ export type HeaderProps = Omit<ViewProps, 'children'> & {
   title?: string;
   /** Buttons at the end. An `IconButton` with `size="xs"` fits. */
   actions?: ReactNode;
+  /** `white` is for a coloured background. */
+  tone?: 'default' | 'white';
 };
 
 /** The top of a screen. Put it inside a `SafeAreaView`, below the clock and battery. */
@@ -21,8 +23,11 @@ export function Header({
   className,
   onBack,
   title,
+  tone = 'default',
   ...props
 }: HeaderProps) {
+  const white = tone === 'white';
+
   return (
     <View className={cn('min-h-16 flex-row items-center gap-2 px-8', className)} {...props}>
       {/* Both sides are equally wide, which keeps the title in the middle. */}
@@ -36,9 +41,13 @@ export function Header({
           >
             {/* The arrow is narrower than its icon, so this lines it up with the screen's margin. */}
             <View className="-ms-2">
-              <ChevronIcon color="--color-muted-foreground" to="start" />
+              <ChevronIcon color={white ? '#ffffff' : '--color-muted-foreground'} to="start" />
             </View>
-            <Text className="text-muted-foreground" numberOfLines={1} variant="label">
+            <Text
+              className={white ? 'text-white' : 'text-muted-foreground'}
+              numberOfLines={1}
+              variant="label"
+            >
               {backLabel}
             </Text>
           </Pressable>
@@ -46,7 +55,12 @@ export function Header({
       </View>
       {title ? (
         <View className="max-w-[40%]">
-          <Text accessibilityRole="header" numberOfLines={1} variant="label">
+          <Text
+            accessibilityRole="header"
+            className={white ? 'text-white' : undefined}
+            numberOfLines={1}
+            variant="label"
+          >
             {title}
           </Text>
         </View>
