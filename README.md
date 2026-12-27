@@ -9,12 +9,13 @@ themes and right-to-left layout are built in.
 
 ## Components
 
-| Group      | Items                                                                               |
-| ---------- | ----------------------------------------------------------------------------------- |
-| Basics     | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `switch` `card` `sheet`  |
-| Inputs     | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile` |
-| Navigation | `page-dots` `carousel`                                                              |
-| Charts     | `ring-progress`                                                                     |
+| Group      | Items                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| Basics     | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet` |
+| Inputs     | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile`        |
+| Navigation | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                        |
+| Lists      | `list-row` `contact-row`                                                                   |
+| Charts     | `ring-progress`                                                                            |
 
 ## Add it to an Expo app
 
@@ -74,8 +75,8 @@ React Native.
    npx expo install react-native-svg react-native-reanimated react-native-worklets react-native-gesture-handler react-native-safe-area-context
    ```
 
-6. Two components need something around your app, in `src/app/_layout.tsx`: `Sheet` needs
-   `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` needs
+6. Some components need something around your app, in `src/app/_layout.tsx`: `Sheet`, `TabBar` and
+   `SideMenu` need `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` needs
    `GestureHandlerRootView` from `react-native-gesture-handler`.
 
 Start the app once before type-checking (`npx expo start`): Expo and Uniwind generate the types for

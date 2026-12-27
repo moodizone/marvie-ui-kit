@@ -18,6 +18,7 @@ const iconButtonVariants = cva(
       size: {
         default: 'h-[58px] w-[58px]',
         sm: 'h-12 w-12',
+        xs: 'h-[34px] w-[35px] rounded',
       },
     },
     defaultVariants: { variant: 'secondary', size: 'default' },
@@ -53,6 +54,8 @@ export function IconButton({
     <Pressable
       accessibilityRole="button"
       className={cn(iconButtonVariants({ variant, size }), className)}
+      // Keeps the touch area of the smallest size at 50.
+      hitSlop={size === 'xs' ? 8 : undefined}
       {...props}
     >
       <Icon color={color} size={iconSize} />

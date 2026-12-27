@@ -63,6 +63,14 @@ export function ChevronDownIcon(props: IconProps) {
   return <Icon {...props}>{() => <Path d="M7 9.5l5 5 5-5" />}</Icon>;
 }
 
+export function ChevronIcon({ to = 'end', ...props }: IconProps & { to?: 'start' | 'end' }) {
+  return (
+    <Icon directional {...props}>
+      {() => <Path d={to === 'end' ? 'M9.5 6.5l5.5 5.5-5.5 5.5' : 'M14.5 6.5L9 12l5.5 5.5'} />}
+    </Icon>
+  );
+}
+
 export function EyeIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -97,6 +105,10 @@ export function LockIcon(props: IconProps) {
       )}
     </Icon>
   );
+}
+
+export function PlusIcon(props: IconProps) {
+  return <Icon {...props}>{() => <Path d="M4 12h16M12 4v16" />}</Icon>;
 }
 
 export function SearchIcon(props: IconProps) {

@@ -12,15 +12,25 @@ import {
   SearchBarDemo,
   SelectRowDemo,
 } from './inputs';
+import { BadgeDemo, ContactRowDemo, ListRowDemo } from './lists';
+import { HeaderDemo, RadialMenuDemo, SideMenuDemo, TabBarDemo } from './navigation';
 import { RingProgressDemo } from './ring-progress';
 import { SheetDemo } from './sheet';
 
-export const demos: Record<string, { title: string; Demo: ComponentType }> = {
+type DemoEntry = {
+  title: string;
+  Demo: ComponentType;
+  /** The example draws the whole page itself. */
+  fullScreen?: boolean;
+};
+
+export const demos: Record<string, DemoEntry> = {
   text: { title: 'Text', Demo: TextDemo },
   button: { title: 'Button', Demo: ButtonDemo },
   'icon-button': { title: 'Icon button', Demo: IconButtonDemo },
   'icon-tile': { title: 'Icon tile', Demo: IconTileDemo },
   avatar: { title: 'Avatar', Demo: AvatarDemo },
+  badge: { title: 'Badge', Demo: BadgeDemo },
   switch: { title: 'Switch', Demo: SwitchDemo },
   card: { title: 'Card', Demo: CardDemo },
   sheet: { title: 'Sheet', Demo: SheetDemo },
@@ -31,7 +41,13 @@ export const demos: Record<string, { title: string; Demo: ComponentType }> = {
   'select-row': { title: 'Select row', Demo: SelectRowDemo },
   chips: { title: 'Chips', Demo: ChipsDemo },
   'progress-tile': { title: 'Progress tile', Demo: ProgressTileDemo },
+  'tab-bar': { title: 'Tab bar', Demo: TabBarDemo },
+  header: { title: 'Header', Demo: HeaderDemo },
+  'side-menu': { title: 'Side menu', Demo: SideMenuDemo, fullScreen: true },
+  'radial-menu': { title: 'Radial menu', Demo: RadialMenuDemo },
   'page-dots': { title: 'Page dots', Demo: PageDotsDemo },
   carousel: { title: 'Carousel', Demo: CarouselDemo },
+  'list-row': { title: 'List row', Demo: ListRowDemo },
+  'contact-row': { title: 'Contact row', Demo: ContactRowDemo },
   'ring-progress': { title: 'Ring progress', Demo: RingProgressDemo },
 };

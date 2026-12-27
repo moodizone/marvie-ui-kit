@@ -61,6 +61,18 @@
       "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets"
     },
     {
+      "name": "use-android-back",
+      "type": "registry:lib",
+      "title": "useAndroidBack",
+      "description": "Closes something with the Back button on Android instead of leaving the screen.",
+      "files": [
+        {
+          "path": "registry/lib/use-android-back.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "text",
       "type": "registry:ui",
       "title": "Text",
@@ -173,6 +185,20 @@
       "files": [
         {
           "path": "registry/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small count, such as the number of new messages.",
+      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/badge.tsx",
           "type": "registry:ui"
         }
       ],
@@ -323,6 +349,105 @@
         }
       ],
       "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets\n\nPut a GestureHandlerRootView from react-native-gesture-handler around your app, in src/app/_layout.tsx.\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "description": "Three to five icons at the bottom of the screen. Works with any router.",
+      "registryDependencies": ["@marvie/utils", "@marvie/use-theme-color"],
+      "files": [
+        {
+          "path": "registry/ui/tab-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets react-native-safe-area-context\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "header",
+      "type": "registry:ui",
+      "title": "Header",
+      "description": "Top of a screen with a back button, a title and actions.",
+      "registryDependencies": ["@marvie/utils", "@marvie/icons", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/header.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "side-menu",
+      "type": "registry:ui",
+      "title": "Side menu",
+      "description": "Menu behind the screen, which turns aside on top of two coloured cards.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-android-back",
+        "@marvie/use-theme-color",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/side-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets react-native-safe-area-context\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:ui",
+      "title": "Radial menu",
+      "description": "Round button that opens a fan of other buttons.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-android-back",
+        "@marvie/use-theme-color",
+        "@marvie/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radial-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "list-row",
+      "type": "registry:ui",
+      "title": "List row",
+      "description": "Row for settings and menus, with an icon, a count, an arrow or a switch.",
+      "registryDependencies": ["@marvie/utils", "@marvie/badge", "@marvie/icons", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/list-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "contact-row",
+      "type": "registry:ui",
+      "title": "Contact row",
+      "description": "Person with their last message, the time and a count of new messages.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/badge",
+        "@marvie/use-theme-color",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/contact-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
     },
     {
       "name": "ring-progress",

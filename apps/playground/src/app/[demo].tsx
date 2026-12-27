@@ -16,7 +16,9 @@ export default function DemoPage() {
     );
   }
 
-  const { Demo, title } = entry;
+  const { Demo, fullScreen, title } = entry;
+  if (fullScreen) return <Demo />;
+
   return (
     <DemoScreen title={title}>
       <Demo />
