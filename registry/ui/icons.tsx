@@ -71,6 +71,26 @@ export function ChevronIcon({ to = 'end', ...props }: IconProps & { to?: 'start'
   );
 }
 
+export function CommentIcon(props: IconProps) {
+  return (
+    <Icon directional {...props}>
+      {(color) => (
+        <Path
+          clipRule="evenodd"
+          d="M6 4h12a3 3 0 013 3v7a3 3 0 01-3 3H8l-5 4V7a3 3 0 013-3zM8 9.300a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.400zm4 0a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.400zm4 0a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.400z"
+          fill={color}
+          fillRule="evenodd"
+          stroke="none"
+        />
+      )}
+    </Icon>
+  );
+}
+
+export function ExpandIcon(props: IconProps) {
+  return <Icon {...props}>{() => <Path d="M6 18L18 6M12.5 5.500h6v6M11.5 18.500h-6v-6" />}</Icon>;
+}
+
 export function EyeIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -94,6 +114,19 @@ export function EyeOffIcon(props: IconProps) {
   );
 }
 
+export function HeartIcon({ filled = true, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <Icon {...props}>
+      {(color) => (
+        <Path
+          d="M12 20C6 16 4 12.8 4 9.700a4.2 4.2 0 018-1.9 4.2 4.2 0 018 1.900C20 12.8 18 16 12 20z"
+          fill={filled ? color : 'none'}
+        />
+      )}
+    </Icon>
+  );
+}
+
 export function LockIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -105,6 +138,23 @@ export function LockIcon(props: IconProps) {
       )}
     </Icon>
   );
+}
+
+export function PaperclipIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      {() => <Path d="M18 7.500V16a6 6 0 01-12 0V6.500a4 4 0 018 0V15a2 2 0 01-4 0V8" />}
+    </Icon>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return <Icon {...props}>{() => <Path d="M9 7v10M15 7v10" strokeWidth={4} />}</Icon>;
+}
+
+/** Points the same way in every language, like the buttons on a player. */
+export function PlayIcon(props: IconProps) {
+  return <Icon {...props}>{(color) => <Path d="M8 6v12l9.5-6z" fill={color} />}</Icon>;
 }
 
 export function PlusIcon(props: IconProps) {
@@ -124,6 +174,21 @@ export function SearchIcon(props: IconProps) {
   );
 }
 
+export function ShareIcon(props: IconProps) {
+  return (
+    <Icon directional {...props}>
+      {(color) => (
+        <>
+          <Path d="M17 6L7 12l10 6" />
+          <Circle cx={17.5} cy={5.5} fill={color} r={2} />
+          <Circle cx={6.5} cy={12} fill={color} r={2} />
+          <Circle cx={17.5} cy={18.5} fill={color} r={2} />
+        </>
+      )}
+    </Icon>
+  );
+}
+
 export function SlidersIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -133,6 +198,36 @@ export function SlidersIcon(props: IconProps) {
           <Circle cx={5} cy={9.5} r={1.5} fill={color} />
           <Circle cx={12} cy={14.5} r={1.5} fill={color} />
           <Circle cx={19} cy={11.5} r={1.5} fill={color} />
+        </>
+      )}
+    </Icon>
+  );
+}
+
+export function StarIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      {(color) => (
+        <Path
+          d="M12 4l2.4 5.1 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.500L4 9.800l5.6-.7z"
+          fill={color}
+        />
+      )}
+    </Icon>
+  );
+}
+
+export function UploadIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      {(color) => (
+        <>
+          <Path
+            d="M9 10.500H7.500A2.5 2.5 0 005 13v5a2.5 2.5 0 002.5 2.500h9A2.5 2.5 0 0019 18v-5a2.5 2.5 0 00-2.5-2.500H15V14a3 3 0 01-6 0z"
+            fill={color}
+            stroke="none"
+          />
+          <Path d="M12 14V4M8.5 7L12 3.5 15.5 7" />
         </>
       )}
     </Icon>

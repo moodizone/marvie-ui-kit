@@ -9,13 +9,16 @@ themes and right-to-left layout are built in.
 
 ## Components
 
-| Group      | Items                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------ |
-| Basics     | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet` |
-| Inputs     | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile`        |
-| Navigation | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                        |
-| Lists      | `list-row` `contact-row`                                                                   |
-| Charts     | `ring-progress`                                                                            |
+| Group       | Items                                                                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Basics      | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet`                                                      |
+| Inputs      | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile`                                                             |
+| Navigation  | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                                                                             |
+| Lists       | `list-row` `contact-row`                                                                                                                        |
+| Cards       | `promo-card` `action-card` `media-card` `media-row` `booked-card` `place-card` `hero-card` `post-card` `comment-field` `upload-card` `add-card` |
+| Store       | `product-card` `product-banner` `cart-item` `cart-summary`                                                                                      |
+| Small parts | `like-button` `halo`                                                                                                                            |
+| Charts      | `ring-progress`                                                                                                                                 |
 
 ## Add it to an Expo app
 

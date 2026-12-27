@@ -61,6 +61,18 @@
       "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets"
     },
     {
+      "name": "tones",
+      "type": "registry:lib",
+      "title": "Tones",
+      "description": "Class names for the palette's six colours.",
+      "files": [
+        {
+          "path": "registry/lib/tones.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-android-back",
       "type": "registry:lib",
       "title": "useAndroidBack",
@@ -444,6 +456,285 @@
       "files": [
         {
           "path": "registry/ui/contact-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "halo",
+      "type": "registry:ui",
+      "title": "Halo",
+      "description": "White or green circle with a see-through ring around it.",
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/halo.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "Like button",
+      "description": "Heart that turns on and off, alone or with a count.",
+      "registryDependencies": ["@marvie/utils", "@marvie/icons", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/like-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "promo-card",
+      "type": "registry:ui",
+      "title": "Promo card",
+      "description": "Coloured card with a message, a picture or both.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-theme-color",
+        "@marvie/tones",
+        "@marvie/halo",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/promo-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "upload-card",
+      "type": "registry:ui",
+      "title": "Upload card",
+      "description": "Coloured card that asks for a file.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/tones",
+        "@marvie/halo",
+        "@marvie/icons",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/upload-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "media-card",
+      "type": "registry:ui",
+      "title": "Media card",
+      "description": "Large picture with a title and likes below it.",
+      "registryDependencies": ["@marvie/utils", "@marvie/like-button", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/media-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "media-row",
+      "type": "registry:ui",
+      "title": "Media row",
+      "description": "Something to play, with a ring that shows how far it is.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-theme-color",
+        "@marvie/tones",
+        "@marvie/stroke-progress",
+        "@marvie/icons",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/media-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "booked-card",
+      "type": "registry:ui",
+      "title": "Booked card",
+      "description": "Small picture with a title, a status, a button and a menu button.",
+      "registryDependencies": ["@marvie/utils", "@marvie/button", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/booked-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "action-card",
+      "type": "registry:ui",
+      "title": "Action card",
+      "description": "Small coloured card with one thing to do.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-theme-color",
+        "@marvie/tones",
+        "@marvie/icons",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/action-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "place-card",
+      "type": "registry:ui",
+      "title": "Place card",
+      "description": "Place on a small map, with its rating and distance.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-theme-color",
+        "@marvie/tones",
+        "@marvie/icons",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/place-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "hero-card",
+      "type": "registry:ui",
+      "title": "Hero card",
+      "description": "Picture with a title, a price and stars on top of it.",
+      "registryDependencies": ["@marvie/utils", "@marvie/icons", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/hero-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "post-card",
+      "type": "registry:ui",
+      "title": "Post card",
+      "description": "Message with pictures, comments, likes and a share button.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/icons",
+        "@marvie/like-button",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/post-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "comment-field",
+      "type": "registry:ui",
+      "title": "Comment field",
+      "description": "One-line input for an answer, with a picture and a paperclip.",
+      "registryDependencies": ["@marvie/utils", "@marvie/icons"],
+      "files": [
+        {
+          "path": "registry/ui/comment-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "add-card",
+      "type": "registry:ui",
+      "title": "Add card",
+      "description": "Dashed outline for adding a new card to a grid.",
+      "registryDependencies": ["@marvie/utils", "@marvie/halo", "@marvie/icons", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/add-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "product-card",
+      "type": "registry:ui",
+      "title": "Product card",
+      "description": "Product picture with a heart, a name and a price.",
+      "registryDependencies": ["@marvie/utils", "@marvie/like-button", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/product-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "product-banner",
+      "type": "registry:ui",
+      "title": "Product banner",
+      "description": "One product across the whole width.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/like-button",
+        "@marvie/product-card",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/product-banner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "cart-item",
+      "type": "registry:ui",
+      "title": "Cart item",
+      "description": "Product in a cart, with its quantity and size.",
+      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/cart-item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "cart-summary",
+      "type": "registry:ui",
+      "title": "Cart summary",
+      "description": "Total of a cart, with a delivery note.",
+      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/cart-summary.tsx",
           "type": "registry:ui"
         }
       ],

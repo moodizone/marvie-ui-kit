@@ -3,10 +3,12 @@
 #
 # The setup files come from the code blocks in README.md, so the instructions are tested as well.
 # The app goes into a temporary folder that is removed at the end. Set KEEP_APP=1 to look at it.
+# Set PORT=4875 if `bun run registry:serve` is already using the usual port.
 set -euo pipefail
 
 SDK=58
-PORT=4874
+README_PORT=4874
+PORT=${PORT:-$README_PORT}
 root=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/marvie-clean-XXXXXX")
 app=$work/app
@@ -48,7 +50,7 @@ step 'Set it up as the README says'
 touch src/global.css
 { readme_block css; cat src/global.css; } >src/global.css.new && mv src/global.css.new src/global.css
 readme_block js >metro.config.js
-readme_block json >components.json
+readme_block json | sed "s/:$README_PORT/:$PORT/" >components.json
 
 step 'Add every item'
 mapfile -t items < <(read_json registry.json "r.items.map((item) => '@marvie/' + item.name).join('\n')")

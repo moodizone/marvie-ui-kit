@@ -2,6 +2,18 @@ import type { ComponentType } from 'react';
 
 import { AvatarDemo, CardDemo, IconButtonDemo, IconTileDemo, SwitchDemo, TextDemo } from './basics';
 import { ButtonDemo } from './button';
+import {
+  ActionCardDemo,
+  AddCardDemo,
+  BookedCardDemo,
+  HeroCardDemo,
+  MediaCardDemo,
+  MediaRowDemo,
+  PlaceCardDemo,
+  PostCardDemo,
+  PromoCardDemo,
+  UploadCardDemo,
+} from './cards';
 import { CarouselDemo, PageDotsDemo } from './carousel';
 import {
   ChipsDemo,
@@ -16,6 +28,7 @@ import { BadgeDemo, ContactRowDemo, ListRowDemo } from './lists';
 import { HeaderDemo, RadialMenuDemo, SideMenuDemo, TabBarDemo } from './navigation';
 import { RingProgressDemo } from './ring-progress';
 import { SheetDemo } from './sheet';
+import { CartItemDemo, CartSummaryDemo, ProductBannerDemo, ProductCardDemo } from './store';
 
 type DemoEntry = {
   title: string;
@@ -49,5 +62,19 @@ export const demos: Record<string, DemoEntry> = {
   carousel: { title: 'Carousel', Demo: CarouselDemo },
   'list-row': { title: 'List row', Demo: ListRowDemo },
   'contact-row': { title: 'Contact row', Demo: ContactRowDemo },
+  'promo-card': { title: 'Promo card', Demo: PromoCardDemo },
+  'action-card': { title: 'Action card', Demo: ActionCardDemo },
+  'media-card': { title: 'Media card', Demo: MediaCardDemo },
+  'media-row': { title: 'Media row', Demo: MediaRowDemo },
+  'booked-card': { title: 'Booked card', Demo: BookedCardDemo },
+  'place-card': { title: 'Place card', Demo: PlaceCardDemo },
+  'hero-card': { title: 'Hero card', Demo: HeroCardDemo },
+  'post-card': { title: 'Post card', Demo: PostCardDemo },
+  'upload-card': { title: 'Upload card', Demo: UploadCardDemo },
+  'add-card': { title: 'Add card', Demo: AddCardDemo },
+  'product-card': { title: 'Product card', Demo: ProductCardDemo },
+  'product-banner': { title: 'Product banner', Demo: ProductBannerDemo },
+  'cart-item': { title: 'Cart item', Demo: CartItemDemo },
+  'cart-summary': { title: 'Cart summary', Demo: CartSummaryDemo },
   'ring-progress': { title: 'Ring progress', Demo: RingProgressDemo },
 };

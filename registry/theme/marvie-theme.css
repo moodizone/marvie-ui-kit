@@ -23,6 +23,11 @@
   --color-royal-300: #755fe2;
   --color-royal-400: #6952dc;
 
+  /* Behind cut-out product pictures. Light in both themes, so the text on top of it is dark in both. */
+  --color-picture: #edf1fa;
+  --color-picture-foreground: #1a3b34;
+  --color-picture-muted: #899a96;
+
   --radius-lg: 12px;
   --radius-tile: 18px;
   --radius-card: 25px;
@@ -39,6 +44,8 @@
     }
     @variant android {
       --font-sans: "sans-serif";
+      /* Many Android phones have no semibold and would show normal text instead. */
+      --font-weight-semibold: 700;
     }
 
     @variant light {
@@ -67,6 +74,8 @@
       --color-input: #e4e9f3;
       --color-ring: #3dd598;
       --color-search: #edf1fa;
+      /* A text input on top of a card. */
+      --color-inset: #edf1fa;
       --color-switch-track: #e8ebeb;
       /* Dims the screen behind a Sheet. */
       --color-scrim: #30373966;
@@ -111,6 +120,7 @@
       --color-input: #475e69;
       --color-ring: #3dd598;
       --color-search: #1a282f;
+      --color-inset: #2a3c44;
       --color-switch-track: #2a3c44;
       --color-scrim: #22343c66;
 
