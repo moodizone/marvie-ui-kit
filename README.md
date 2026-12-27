@@ -3,8 +3,18 @@
 React Native components for Expo, copied into your app as source code, like shadcn/ui. Light and dark
 themes and right-to-left layout are built in.
 
-> **Status: early rebuild.** The registry is not published yet. Only the theme, Button and
-> RingProgress exist. The 2022 version is in this repository's history.
+> **Status: early rebuild.** The registry is not published yet, so the commands below only work with
+> the kit running on your own computer. Tested on Android; not yet on iOS. The 2022 version is in this
+> repository's history.
+
+## Components
+
+| Group      | Items                                                                               |
+| ---------- | ----------------------------------------------------------------------------------- |
+| Basics     | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `switch` `card` `sheet`  |
+| Inputs     | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile` |
+| Navigation | `page-dots` `carousel`                                                              |
+| Charts     | `ring-progress`                                                                     |
 
 ## Add it to an Expo app
 
@@ -57,12 +67,16 @@ React Native.
    npx shadcn@latest add @marvie/button @marvie/ring-progress
    ```
 
-5. Charts also need native packages. Install them with Expo, not the shadcn CLI, so you get the
-   versions your SDK supports:
+5. Some components also need native packages. The CLI prints which ones after it adds them. Install
+   them with Expo, not the shadcn CLI, so you get the versions your SDK supports. For everything:
 
    ```sh
-   npx expo install react-native-svg react-native-reanimated react-native-worklets
+   npx expo install react-native-svg react-native-reanimated react-native-worklets react-native-gesture-handler react-native-safe-area-context
    ```
+
+6. Two components need something around your app, in `src/app/_layout.tsx`: `Sheet` needs
+   `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` needs
+   `GestureHandlerRootView` from `react-native-gesture-handler`.
 
 Start the app once before type-checking (`npx expo start`): Expo and Uniwind generate the types for
 CSS imports and `className` on first run.
@@ -78,13 +92,16 @@ bun install
 bun run playground       # the demo app
 bun run registry:serve   # builds the registry and serves it on port 4874
 bun run typecheck && bun run lint && bun run test
+bun run check:clean-install   # installs every item into a new Expo app and type-checks it
 ```
+
+CI runs the same four checks on every pull request.
 
 | Folder             | Contents                                      |
 | ------------------ | --------------------------------------------- |
 | `registry.json`    | the list of installable items                 |
 | `registry/`        | component source, which is what users receive |
-| `apps/playground/` | Expo app that shows every component           |
+| `apps/playground/` | Expo app with a page for every component      |
 
 Rules for `registry.json`, each learned from a failure:
 
@@ -92,8 +109,15 @@ Rules for `registry.json`, each learned from a failure:
   a form that leaves colours wrong on native without an error.
 - Do not list packages that Expo pins (such as `react-native-svg`) in `dependencies`. The CLI installs
   their newest version instead of the one the SDK supports. Put the `npx expo install` line in `docs`.
+- List every `@/…` import in `registryDependencies` with its `@marvie/` name.
 - Do not make components depend on `@marvie/theme`, or users who edited their theme are asked to
   overwrite it each time.
+
+Rules for components, so that they work in right-to-left apps:
+
+- Use `ps-`, `me-`, `start-` and `text-start`, never `pl-`, `mr-`, `left-` and `text-left`.
+- Do not move things sideways with `translate-x`: it does not turn around. Animate `start` instead.
+- Text inputs need `android:rtl:text-right` as well as `text-start`.
 
 ## Credits
 

@@ -48,6 +48,34 @@
       ]
     },
     {
+      "name": "stroke-progress",
+      "type": "registry:lib",
+      "title": "useStrokeProgress",
+      "description": "Animates an SVG outline up to a percentage.",
+      "files": [
+        {
+          "path": "registry/lib/stroke-progress.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets"
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "Text in the theme's sizes and colours.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -63,11 +91,249 @@
       "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
     },
     {
+      "name": "icons",
+      "type": "registry:ui",
+      "title": "Icons",
+      "description": "The few icons the components need. Arrows turn around in right-to-left layouts.",
+      "registryDependencies": ["@marvie/use-theme-color"],
+      "files": [
+        {
+          "path": "registry/ui/icons.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "Square button with only an icon. Requires a label for screen readers.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@marvie/utils", "@marvie/use-theme-color"],
+      "files": [
+        {
+          "path": "registry/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "icon-tile",
+      "type": "registry:ui",
+      "title": "Icon tile",
+      "description": "Small coloured square with an icon or emoji.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@marvie/utils", "@marvie/use-theme-color"],
+      "files": [
+        {
+          "path": "registry/ui/icon-tile.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Picture with initials or an emoji as fallback.",
+      "dependencies": ["@rn-primitives/avatar", "class-variance-authority"],
+      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On/off switch.",
+      "dependencies": ["@rn-primitives/switch"],
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Rounded surface with a soft shadow.",
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Panel that slides up from the bottom, or a small popup in the center.",
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets react-native-safe-area-context\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Text input with an icon, an underline, an error and a show-password button.",
+      "registryDependencies": ["@marvie/utils", "@marvie/text", "@marvie/icons"],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "phone-field",
+      "type": "registry:ui",
+      "title": "Phone field",
+      "description": "Phone number input with a country code button.",
+      "registryDependencies": ["@marvie/field", "@marvie/icons", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/phone-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "Code input",
+      "description": "One digit per cell. Supports pasting and filling in from an SMS.",
+      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "search-bar",
+      "type": "registry:ui",
+      "title": "Search bar",
+      "description": "Search input with an optional filter button.",
+      "registryDependencies": ["@marvie/utils", "@marvie/icon-button", "@marvie/icons"],
+      "files": [
+        {
+          "path": "registry/ui/search-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "select-row",
+      "type": "registry:ui",
+      "title": "Select row",
+      "description": "Row with a label, a value and an arrow, for opening a list of options.",
+      "registryDependencies": ["@marvie/utils", "@marvie/icons", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/select-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "chips",
+      "type": "registry:ui",
+      "title": "Chips",
+      "description": "One choice out of a few, in three looks.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "files": [
+        {
+          "path": "registry/ui/chips.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "progress-tile",
+      "type": "registry:ui",
+      "title": "Progress tile",
+      "description": "Rounded tile with progress drawn along its edge.",
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-theme-color",
+        "@marvie/stroke-progress",
+        "@marvie/text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/progress-tile.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "page-dots",
+      "type": "registry:ui",
+      "title": "Page dots",
+      "description": "Shows which page is open. Can follow a Carousel.",
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/page-dots.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Swipe through slides, with the next one showing at the edge.",
+      "registryDependencies": ["@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets\n\nPut a GestureHandlerRootView from react-native-gesture-handler around your app, in src/app/_layout.tsx.\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
       "name": "ring-progress",
       "type": "registry:component",
       "title": "Ring progress",
       "description": "One or more animated progress rings around a centre slot.",
-      "registryDependencies": ["@marvie/utils", "@marvie/use-theme-color"],
+      "registryDependencies": [
+        "@marvie/utils",
+        "@marvie/use-theme-color",
+        "@marvie/stroke-progress"
+      ],
       "files": [
         {
           "path": "registry/charts/ring-progress.tsx",

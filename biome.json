@@ -27,7 +27,7 @@
         "noReactNativeRawText": {
           "level": "error",
           "options": {
-            "skip": ["Button"]
+            "skip": ["Button", "ProgressTile", "ChipIcon"]
           }
         }
       }

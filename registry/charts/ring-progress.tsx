@@ -1,13 +1,9 @@
-import { type ReactNode, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { View, type ViewProps } from 'react-native';
-import Animated, {
-  Easing,
-  useAnimatedProps,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
+import { useStrokeProgress } from '@/lib/stroke-progress';
 import { type ThemeColor, useThemeColors } from '@/lib/use-theme-color';
 import { cn } from '@/lib/utils';
 
@@ -20,18 +16,6 @@ const CHART_COLORS: ThemeColor[] = [
   '--color-chart-4',
   '--color-chart-5',
 ];
-
-/**
- * Converts a 0-100 value to the fraction of the ring to draw.
- *
- * The rounded ends stick out by half a stroke each, so a ring at 97% can look closed. Values below
- * 100 stop early enough to leave a visible gap, which has to be larger on smaller rings.
- */
-export function ringFraction(value: number, strokeWidth: number, circumference: number) {
-  if (!(value > 0)) return 0;
-  if (value >= 100) return 1;
-  return Math.min(value / 100, 1 - (strokeWidth * 1.25) / circumference);
-}
 
 export type RingProgressItem = {
   /** 0 to 100. */
@@ -118,21 +102,7 @@ type RingProps = {
 
 function Ring({ center, color, radius, strokeWidth, trackColor, value }: RingProps) {
   const circumference = 2 * Math.PI * radius;
-  const progress = useSharedValue(0);
-
-  const target = ringFraction(value, strokeWidth, circumference);
-
-  useEffect(() => {
-    progress.set(withTiming(target, { duration: 500, easing: Easing.inOut(Easing.ease) }));
-  }, [progress, target]);
-
-  // One dash as long as the ring, shifted back so only part of it shows.
-  const animatedProps = useAnimatedProps(() => ({
-    strokeDashoffset: circumference * (1 - progress.get()),
-    // A rounded end would still draw a dot at 0.
-    strokeOpacity: progress.get() > 0 ? 1 : 0,
-  }));
-
+  const animatedProps = useStrokeProgress(value, strokeWidth, circumference);
   const shared = { cx: center, cy: center, r: radius, fill: 'none', strokeWidth };
 
   return (

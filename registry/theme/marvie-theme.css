@@ -24,9 +24,11 @@
   --color-royal-400: #6952dc;
 
   --radius-lg: 12px;
+  --radius-tile: 18px;
   --radius-card: 25px;
   --text-display: 42px;
   --shadow-button: 0px 2px 4px 0px #0fda894d;
+  --shadow-card: 0px 1px 14px 0px var(--color-card-shadow);
 }
 
 @layer theme {
@@ -45,6 +47,7 @@
       --color-foreground: #1a3b34;
       --color-card: #ffffff;
       --color-card-foreground: #1a3b34;
+      --color-card-shadow: #dfe2f580;
       --color-popover: #ffffff;
       --color-popover-foreground: #1a3b34;
       --color-primary: #3dd598;
@@ -63,6 +66,10 @@
       --color-border: #e4e9f3;
       --color-input: #e4e9f3;
       --color-ring: #3dd598;
+      --color-search: #edf1fa;
+      --color-switch-track: #e8ebeb;
+      /* Dims the screen behind a Sheet. */
+      --color-scrim: #30373966;
 
       --color-coral-soft: #ffe5e7;
       --color-carrot-soft: #ffefe3;
@@ -83,8 +90,9 @@
       --color-background: #22343c;
       --color-background-end: #1f2e35;
       --color-foreground: #ffffff;
-      --color-card: #2a3c44;
+      --color-card: #30444e;
       --color-card-foreground: #ffffff;
+      --color-card-shadow: #19282f;
       --color-popover: #30444e;
       --color-popover-foreground: #ffffff;
       --color-primary: #3dd598;
@@ -102,6 +110,9 @@
       --color-border: #475e69;
       --color-input: #475e69;
       --color-ring: #3dd598;
+      --color-search: #1a282f;
+      --color-switch-track: #2a3c44;
+      --color-scrim: #22343c66;
 
       --color-coral-soft: #623a42;
       --color-carrot-soft: #624d3b;
@@ -115,7 +126,7 @@
       --color-chart-3: #ff575f;
       --color-chart-4: #0062ff;
       --color-chart-5: #755fe2;
-      --color-chart-track: #1f2e35;
+      --color-chart-track: #2a3c44;
     }
   }
 }

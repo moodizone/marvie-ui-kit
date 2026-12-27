@@ -11,6 +11,8 @@
     "test": "jest"
   },
   "dependencies": {
+    "@rn-primitives/avatar": "^1.5.2",
+    "@rn-primitives/switch": "^1.5.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "expo": "~58.1.5",
@@ -48,11 +50,14 @@
       "<rootDir>",
       "<rootDir>/../../registry"
     ],
+    "setupFiles": [
+      "react-native-gesture-handler/jestSetup"
+    ],
     "setupFilesAfterEnv": [
       "<rootDir>/jest.setup.ts"
     ],
     "transformIgnorePatterns": [
-      "/node_modules/(?!(.pnpm|react-native|uniwind|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation))",
+      "/node_modules/(?!(.pnpm|react-native|uniwind|@rn-primitives|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation))",
       "/node_modules/react-native-reanimated/plugin/",
       "/node_modules/@react-native/babel-preset/"
     ]
