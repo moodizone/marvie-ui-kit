@@ -758,6 +758,261 @@
         }
       ],
       "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "chart",
+      "type": "registry:lib",
+      "title": "Chart helpers",
+      "description": "Scales, curves and colours that the charts share.",
+      "registryDependencies": ["@marvie/use-theme-color"],
+      "files": [
+        {
+          "path": "registry/lib/chart.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets"
+    },
+    {
+      "name": "chart-card",
+      "type": "registry:component",
+      "title": "Chart card",
+      "description": "Card with a title and a legend around a chart.",
+      "registryDependencies": ["@marvie/card", "@marvie/text", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/charts/chart-card.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/chart-card.tsx"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "legend",
+      "type": "registry:component",
+      "title": "Legend",
+      "description": "Explains the colours of a chart.",
+      "registryDependencies": [
+        "@marvie/chart",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/legend.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/legend.tsx"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "chart-plot",
+      "type": "registry:component",
+      "title": "Chart plot",
+      "description": "Grid lines and numbers behind a chart of your own.",
+      "registryDependencies": [
+        "@marvie/chart",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/chart-plot.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/chart-plot.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut chart",
+      "description": "Parts of a whole on one ring.",
+      "registryDependencies": [
+        "@marvie/chart",
+        "@marvie/stroke-progress",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/donut-chart.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "gauge",
+      "type": "registry:component",
+      "title": "Gauge",
+      "description": "A value on an open circle, with an optional target.",
+      "registryDependencies": [
+        "@marvie/stroke-progress",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/gauge.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/gauge.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "progress-bar",
+      "type": "registry:component",
+      "title": "Progress bar",
+      "description": "An animated bar from 0 to 100.",
+      "registryDependencies": ["@marvie/chart", "@marvie/use-theme-color", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/charts/progress-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/progress-bar.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "progress-stat",
+      "type": "registry:component",
+      "title": "Progress stat",
+      "description": "Card with an icon, a title and a progress bar.",
+      "registryDependencies": [
+        "@marvie/card",
+        "@marvie/progress-bar",
+        "@marvie/text",
+        "@marvie/tones",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/progress-stat.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/progress-stat.tsx"
+        }
+      ],
+      "docs": "Colours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line chart",
+      "description": "One or more smooth lines, with an area, a grid and a bubble on touch.",
+      "registryDependencies": [
+        "@marvie/chart",
+        "@marvie/chart-plot",
+        "@marvie/text",
+        "@marvie/use-theme-color"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/line-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/line-chart.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "bars",
+      "type": "registry:component",
+      "title": "Bars",
+      "description": "Many thin bars, each with an optional lighter one behind it.",
+      "registryDependencies": [
+        "@marvie/chart",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/bars.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/bars.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "stacked-bars",
+      "type": "registry:component",
+      "title": "Stacked bars",
+      "description": "Bars made of parts, with a label and a detail under each.",
+      "registryDependencies": [
+        "@marvie/chart",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/stacked-bars.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/stacked-bars.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "range-bars",
+      "type": "registry:component",
+      "title": "Range bars",
+      "description": "From where to where a value went.",
+      "registryDependencies": ["@marvie/chart", "@marvie/chart-plot", "@marvie/use-theme-color"],
+      "files": [
+        {
+          "path": "registry/charts/range-bars.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/range-bars.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "diverging-bars",
+      "type": "registry:component",
+      "title": "Diverging bars",
+      "description": "Two values per bar, above and below the middle.",
+      "registryDependencies": ["@marvie/chart", "@marvie/use-theme-color", "@marvie/utils"],
+      "files": [
+        {
+          "path": "registry/charts/diverging-bars.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/diverging-bars.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
+    },
+    {
+      "name": "pyramid-chart",
+      "type": "registry:component",
+      "title": "Pyramid chart",
+      "description": "Layers that get wider towards the base.",
+      "registryDependencies": [
+        "@marvie/chart",
+        "@marvie/text",
+        "@marvie/use-theme-color",
+        "@marvie/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/pyramid-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/charts/pyramid-chart.tsx"
+        }
+      ],
+      "docs": "Install the native packages in the versions your Expo SDK expects: npx expo install react-native-svg react-native-reanimated react-native-worklets\n\nColours come from the Marvie theme. If you have not added it yet: npx shadcn@latest add @marvie/theme"
     }
   ]
 }

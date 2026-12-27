@@ -16,6 +16,17 @@ import {
 } from './cards';
 import { CarouselDemo, PageDotsDemo } from './carousel';
 import {
+  BarsDemo,
+  DivergingBarsDemo,
+  DonutChartDemo,
+  GaugeDemo,
+  LineChartDemo,
+  ProgressStatDemo,
+  PyramidChartDemo,
+  RangeBarsDemo,
+  StackedBarsDemo,
+} from './charts';
+import {
   ChipsDemo,
   FieldDemo,
   OtpInputDemo,
@@ -77,4 +88,13 @@ export const demos: Record<string, DemoEntry> = {
   'cart-item': { title: 'Cart item', Demo: CartItemDemo },
   'cart-summary': { title: 'Cart summary', Demo: CartSummaryDemo },
   'ring-progress': { title: 'Ring progress', Demo: RingProgressDemo },
+  'donut-chart': { title: 'Donut chart', Demo: DonutChartDemo },
+  gauge: { title: 'Gauge', Demo: GaugeDemo },
+  'progress-stat': { title: 'Progress stat', Demo: ProgressStatDemo },
+  'line-chart': { title: 'Line chart', Demo: LineChartDemo },
+  bars: { title: 'Bars', Demo: BarsDemo },
+  'stacked-bars': { title: 'Stacked bars', Demo: StackedBarsDemo },
+  'range-bars': { title: 'Range bars', Demo: RangeBarsDemo },
+  'diverging-bars': { title: 'Diverging bars', Demo: DivergingBarsDemo },
+  'pyramid-chart': { title: 'Pyramid chart', Demo: PyramidChartDemo },
 };

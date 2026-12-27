@@ -1,6 +1,6 @@
 import { type Href, router } from 'expo-router';
 import { createContext, type ReactNode, use, useState } from 'react';
-import { I18nManager, ScrollView, View } from 'react-native';
+import { I18nManager, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LayoutDirection, Uniwind, useUniwind } from 'uniwind';
 
@@ -27,7 +27,13 @@ export function Directed({ children, fill }: { children: ReactNode; fill?: boole
   const { rtl } = useDirection();
   return (
     <LayoutDirection rtl={rtl}>
-      <View style={{ direction: rtl ? 'rtl' : 'ltr', flex: fill ? 1 : undefined }}>{children}</View>
+      <View
+        // On web, `start` and `end` in styles follow this attribute instead.
+        {...(Platform.OS === 'web' && { dir: rtl ? 'rtl' : 'ltr' })}
+        style={{ direction: rtl ? 'rtl' : 'ltr', flex: fill ? 1 : undefined }}
+      >
+        {children}
+      </View>
     </LayoutDirection>
   );
 }

@@ -9,16 +9,16 @@ themes and right-to-left layout are built in.
 
 ## Components
 
-| Group       | Items                                                                                                                                           |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Basics      | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet`                                                      |
-| Inputs      | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile`                                                             |
-| Navigation  | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                                                                             |
-| Lists       | `list-row` `contact-row`                                                                                                                        |
-| Cards       | `promo-card` `action-card` `media-card` `media-row` `booked-card` `place-card` `hero-card` `post-card` `comment-field` `upload-card` `add-card` |
-| Store       | `product-card` `product-banner` `cart-item` `cart-summary`                                                                                      |
-| Small parts | `like-button` `halo`                                                                                                                            |
-| Charts      | `ring-progress`                                                                                                                                 |
+| Group       | Items                                                                                                                                                                                    |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Basics      | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet`                                                                                               |
+| Inputs      | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile`                                                                                                      |
+| Navigation  | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                                                                                                                      |
+| Lists       | `list-row` `contact-row`                                                                                                                                                                 |
+| Cards       | `promo-card` `action-card` `media-card` `media-row` `booked-card` `place-card` `hero-card` `post-card` `comment-field` `upload-card` `add-card`                                          |
+| Store       | `product-card` `product-banner` `cart-item` `cart-summary`                                                                                                                               |
+| Small parts | `like-button` `halo`                                                                                                                                                                     |
+| Charts      | `ring-progress` `donut-chart` `gauge` `progress-bar` `progress-stat` `line-chart` `bars` `stacked-bars` `range-bars` `diverging-bars` `pyramid-chart` `chart-card` `legend` `chart-plot` |
 
 ## Add it to an Expo app
 
@@ -122,6 +122,8 @@ Rules for components, so that they work in right-to-left apps:
 - Use `ps-`, `me-`, `start-` and `text-start`, never `pl-`, `mr-`, `left-` and `text-left`.
 - Do not move things sideways with `translate-x`: it does not turn around. Animate `start` instead.
 - Text inputs need `android:rtl:text-right` as well as `text-start`.
+- Draw SVG charts from left to right and turn the whole drawing around with `rtl:-scale-x-100`. Labels
+  and touch areas are normal views, which turn around by themselves.
 
 ## Credits
 
