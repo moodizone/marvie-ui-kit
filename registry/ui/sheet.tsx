@@ -105,8 +105,9 @@ export function Sheet({
           style={[placement === 'bottom' ? { width: '100%', maxWidth: 480 } : null, panelStyle]}
         >
           {placement === 'bottom' ? (
-            // The band's colour also fills the corners behind the panel.
-            <View className={cn('rounded-t-3xl', header ? 'bg-secondary' : undefined)}>
+            // The band's colour also fills the corners behind the panel. There is always a background,
+            // because Android draws square corners if it only appears later, along with the header.
+            <View className={cn('rounded-t-3xl', header ? 'bg-secondary' : 'bg-popover')}>
               {header}
               <View
                 className={cn('rounded-t-3xl bg-popover px-8 pt-6', className)}
