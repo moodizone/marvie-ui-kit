@@ -1,0 +1,37 @@
+{
+  "name": "marvie-ui-kit",
+  "version": "1.0.0",
+  "description": "Adds Marvie UI Kit components to an Expo app: React Native source code you own, like shadcn/ui.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "shadcn",
+    "ui-kit",
+    "components",
+    "tailwindcss",
+    "uniwind",
+    "rtl"
+  ],
+  "homepage": "https://moodizone.github.io/marvie-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moodizone/marvie-ui-kit.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/moodizone/marvie-ui-kit/issues",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "marvie-ui-kit": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "setup.js"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
