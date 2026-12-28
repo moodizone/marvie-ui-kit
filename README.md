@@ -6,9 +6,9 @@ themes and right-to-left layout are built in.
 ![Screens built with the kit, in light and dark](docs/screens.png)
 
 > **Status: not published yet.** Until it is, the commands below only work with the kit running on your
-> own computer (`bun run registry:serve`). Most components were tested on an Android phone. The charts,
-> `calendar`, `waveform`, the newest small parts and the latest changes to `chips`, `header` and
-> `comment-field` were only tested in a browser so far, and nothing was tested on iOS. The 2022 version is in this repository's history.
+> own computer (`bun run registry:serve`). The components were tested on an
+> Android phone in Expo Go, in the showcase below. Not tested: iOS, a release build, and a screen reader.
+> The 2022 version is in this repository's history.
 
 [`expo-show-case`](https://github.com/moodizone/expo-show-case) is a complete app built with it.
 
