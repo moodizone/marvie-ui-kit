@@ -4,6 +4,9 @@ Adds [Marvie UI Kit](https://github.com/moodizone/marvie-ui-kit) components to a
 Native components with light and dark themes and right-to-left layout. The source code is copied into your
 app, like shadcn/ui, so you can change anything.
 
+The design is by **[Toma Li](https://www.figma.com/@TomaLi)**, who shares the [Marvie iOS UI Kit](https://www.figma.com/community/file/827876058453173134)
+for free on Figma. This project turns that design into code.
+
 **[See the components in your browser](https://moodizone.github.io/marvie-ui-kit/)**
 
 ## Use it
@@ -36,5 +39,5 @@ so there is no automatic upgrade.
 ## Credits
 
 Code: MIT. Design adapted from
-[Marvie iOS UI Kit](https://www.figma.com/community/file/827876058453173134) by Toma Li,
+[Marvie iOS UI Kit](https://www.figma.com/community/file/827876058453173134) by [Toma Li](https://www.figma.com/@TomaLi),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

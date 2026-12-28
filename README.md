@@ -3,6 +3,9 @@
 React Native components for Expo, copied into your app as source code, like shadcn/ui. Light and dark
 themes and right-to-left layout are built in.
 
+The design is by **[Toma Li](https://www.figma.com/@TomaLi)**, who shares the [Marvie iOS UI Kit](https://www.figma.com/community/file/827876058453173134)
+for free on Figma. This project turns that design into code.
+
 ![Screens built with the kit, in light and dark](docs/screens.png)
 
 **[See the components in your browser](https://moodizone.github.io/marvie-ui-kit/)**
@@ -146,5 +149,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for running the playground and adding a c
 ## Credits
 
 Code: [MIT](LICENSE). Design adapted from
-[Marvie iOS UI Kit](https://www.figma.com/community/file/827876058453173134) by Toma Li,
+[Marvie iOS UI Kit](https://www.figma.com/community/file/827876058453173134) by [Toma Li](https://www.figma.com/@TomaLi),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE).
