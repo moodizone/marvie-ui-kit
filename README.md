@@ -10,8 +10,8 @@ for free on Figma. This project turns that design into code.
 
 **[See the components in your browser](https://moodizone.github.io/marvie-ui-kit/)**
 
-> **Status:** the components were tested on an Android phone in Expo Go, in the showcase below. Not tested:
-> iOS, a release build, and a screen reader. The 2022 version is in this repository's history.
+> **Status:** the components were tested on an Android phone, in Expo Go and in the installed showcase app
+> below. Not tested: iOS and a screen reader. The 2022 version is in this repository's history.
 
 [`expo-show-case`](https://github.com/moodizone/expo-show-case) is a complete app built with it.
 
@@ -119,7 +119,7 @@ Every component is a file in your app, so change whatever you like. For colours,
   --color-primary: #3dd598;
   --color-primary-start: #40df9f; /* buttons fade from this colour */
   --color-primary-end: #3ed598; /* to this one */
-  --color-primary-foreground: #ffffff;
+  --color-primary-foreground: #1a3b34; /* text on them */
 }
 ```
 
@@ -133,8 +133,9 @@ Charts are read out as text. Two things to know:
 
 - **Contrast:** text on green is dark, about 6.5:1. The design has white there, which is only about 1.9:1.
   Other pairs still follow the design and are weaker: white on yellow (1.6:1), on orange (2.1:1) and on red
-  (3.1:1), and green text on white (1.9:1). `--color-sunglow-foreground` and its siblings in the theme
-  change the text on each colour.
+  (3.1:1), green text on white (1.9:1) and on the light secondary button (1.6:1), and grey text in the light
+  theme (2.9:1). `--color-sunglow-foreground` and its siblings in the theme change most of the text on
+  each colour. A few components have white icons or text written in them.
 - Listening to the components with TalkBack and VoiceOver has not been done yet.
 
 ### Right to left
@@ -144,7 +145,9 @@ know the direction, so pass `rtl` to `SideMenu` and `Carousel` there.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for running the playground and adding a component.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the playground and send a change. How the kit is built,
+why, and what is planned is in [docs](docs/README.md). To continue it under your own name, read
+[Forking](docs/forking.md).
 
 ## Credits
 
