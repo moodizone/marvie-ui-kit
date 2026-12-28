@@ -1,21 +1,14 @@
 node_modules/
 .expo/
-npm-debug.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-*.orig.*
-web-build/
-
-# macOS
+dist/
+public/r/
+/site/
+coverage/
+*.tsbuildinfo
+expo-env.d.ts
+uniwind-types.d.ts
+.env*
 .DS_Store
-
-# webstorm
-.idea
-
-# logs
-*.log
-
-dist
+.idea/
+/ios
+/android

@@ -1,0 +1,150 @@
+/*
+ * Marvie theme. This file is yours: edit the values below to rebrand your app.
+ *
+ * Import it after `tailwindcss` and `uniwind`. Uniwind needs every variable to
+ * exist in both the light and the dark block.
+ *
+ * Design: "Marvie iOS UI Kit" by Toma Li, CC BY 4.0
+ * https://www.figma.com/community/file/827876058453173134
+ */
+
+/* Same in both themes. `static` keeps unused variables, so charts can read any of them by name. */
+@theme static {
+  --color-coral-300: #ff575f;
+  --color-coral-400: #ff464f;
+  --color-carrot-300: #ff974a;
+  --color-carrot-400: #ff8a34;
+  --color-sunglow-300: #ffc542;
+  --color-sunglow-400: #ffbc25;
+  --color-meadow-300: #3dd598;
+  --color-meadow-400: #25c685;
+  --color-cobalt-300: #0062ff;
+  --color-cobalt-400: #005df2;
+  --color-royal-300: #755fe2;
+  --color-royal-400: #6952dc;
+
+  /* Text on the full colours above. */
+  --color-coral-foreground: #ffffff;
+  --color-carrot-foreground: #ffffff;
+  --color-sunglow-foreground: #ffffff;
+  --color-meadow-foreground: #1a3b34;
+  --color-cobalt-foreground: #ffffff;
+  --color-royal-foreground: #ffffff;
+
+  /* Behind cut-out product pictures. Light in both themes, so the text on top of it is dark in both. */
+  --color-picture: #edf1fa;
+  --color-picture-foreground: #1a3b34;
+  --color-picture-muted: #899a96;
+
+  --radius-lg: 12px;
+  --radius-tile: 18px;
+  --radius-card: 25px;
+  --text-display: 42px;
+  --shadow-button: 0px 2px 4px 0px #0fda894d;
+  --shadow-card: 0px 1px 14px 0px var(--color-card-shadow);
+}
+
+@layer theme {
+  :root {
+    /* The system font. Phones need one font name, not the web's list of fallbacks. */
+    @variant ios {
+      --font-sans: "System";
+    }
+    @variant android {
+      --font-sans: "sans-serif";
+      /* Many Android phones have no semibold and would show normal text instead. */
+      --font-weight-semibold: 700;
+    }
+
+    @variant light {
+      --color-background: #fafbfc;
+      --color-background-end: #f2f3fb;
+      --color-foreground: #1a3b34;
+      --color-card: #ffffff;
+      --color-card-foreground: #1a3b34;
+      --color-card-shadow: #dfe2f580;
+      --color-popover: #ffffff;
+      --color-popover-foreground: #1a3b34;
+      --color-primary: #3dd598;
+      --color-primary-start: #40df9f;
+      --color-primary-end: #3ed598;
+      /* Not white, as in Figma: white on this green is only about 1.9:1, and this is 6.5:1. */
+      --color-primary-foreground: #1a3b34;
+      --color-secondary: #d4f5e9;
+      --color-secondary-foreground: #3dd598;
+      --color-muted: #edf1fa;
+      --color-muted-foreground: #899a96;
+      --color-accent: #edf1fa;
+      --color-accent-foreground: #1a3b34;
+      --color-destructive: #ff575f;
+      --color-destructive-foreground: #ffffff;
+      --color-border: #e4e9f3;
+      --color-input: #e4e9f3;
+      --color-ring: #3dd598;
+      --color-search: #edf1fa;
+      /* A text input on top of a card. */
+      --color-inset: #edf1fa;
+      --color-switch-track: #e8ebeb;
+      /* Dims the screen behind a Sheet. */
+      --color-scrim: #30373966;
+
+      --color-coral-soft: #ffe5e7;
+      --color-carrot-soft: #ffefe3;
+      --color-sunglow-soft: #fef3d9;
+      --color-meadow-soft: #d4f5e9;
+      --color-cobalt-soft: #e3eeff;
+      --color-royal-soft: #edeafd;
+
+      --color-chart-1: #3dd598;
+      --color-chart-2: #ffc542;
+      --color-chart-3: #ff575f;
+      --color-chart-4: #0062ff;
+      --color-chart-5: #755fe2;
+      --color-chart-track: #e4e9f3;
+    }
+
+    @variant dark {
+      --color-background: #22343c;
+      --color-background-end: #1f2e35;
+      --color-foreground: #ffffff;
+      --color-card: #30444e;
+      --color-card-foreground: #ffffff;
+      --color-card-shadow: #19282f;
+      --color-popover: #30444e;
+      --color-popover-foreground: #ffffff;
+      --color-primary: #3dd598;
+      --color-primary-start: #40df9f;
+      --color-primary-end: #3ed598;
+      --color-primary-foreground: #1a3b34;
+      --color-secondary: #286053;
+      --color-secondary-foreground: #3dd598;
+      --color-muted: #30444e;
+      --color-muted-foreground: #96a7af;
+      --color-accent: #30444e;
+      --color-accent-foreground: #ffffff;
+      --color-destructive: #ff575f;
+      --color-destructive-foreground: #ffffff;
+      --color-border: #475e69;
+      --color-input: #475e69;
+      --color-ring: #3dd598;
+      --color-search: #1a282f;
+      --color-inset: #2a3c44;
+      --color-switch-track: #2a3c44;
+      --color-scrim: #22343c66;
+
+      --color-coral-soft: #623a42;
+      --color-carrot-soft: #624d3b;
+      --color-sunglow-soft: #625b39;
+      --color-meadow-soft: #286053;
+      --color-cobalt-soft: #163e72;
+      --color-royal-soft: #393d69;
+
+      --color-chart-1: #3dd598;
+      --color-chart-2: #ffc542;
+      --color-chart-3: #ff575f;
+      --color-chart-4: #0062ff;
+      --color-chart-5: #755fe2;
+      --color-chart-track: #2a3c44;
+    }
+  }
+}

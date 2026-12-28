@@ -1,23 +1,137 @@
-<div align="center">
+# Marvie UI Kit
 
-[![JS Standard code style](https://cdn.rawgit.com/standard/standard/master/badge.svg)](http://standardjs.com)
+React Native components for Expo, copied into your app as source code, like shadcn/ui. Light and dark
+themes and right-to-left layout are built in.
 
-</div>
+![Screens built with the kit, in light and dark](docs/screens.png)
 
-<div align="center">
+> **Status: not published yet.** Until it is, the commands below only work with the kit running on your
+> own computer (`bun run registry:serve`). The components were tested on an
+> Android phone in Expo Go, in the showcase below. Not tested: iOS, a release build, and a screen reader.
+> The 2022 version is in this repository's history.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
-[![ts](https://camo.githubusercontent.com/0f9fcc0ac1b8617ad4989364f60f78b2d6b32985ad6a508f215f14d8f897b8d3/68747470733a2f2f62616467656e2e6e65742f62616467652f547970655363726970742f7374726963742532302546302539462539322541412f626c7565)](https://github.com/microsoft/TypeScript)
+[`expo-show-case`](https://github.com/moodizone/expo-show-case) is a complete app built with it.
 
-</div>
+## Components
 
-<div align="center"> <h1 align="center">Marvie✨ IOS UI Kit Dark theme </h1> </div>
+| Group       | Items                                                                                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Basics      | `text` `button` `icon-button` `icon-tile` `icons` `avatar` `badge` `switch` `card` `sheet`                                                                                                         |
+| Inputs      | `field` `phone-field` `otp-input` `search-bar` `select-row` `chips` `progress-tile` `stepper` `radio-list` `rating`                                                                                |
+| Navigation  | `tab-bar` `header` `side-menu` `radial-menu` `page-dots` `carousel`                                                                                                                                |
+| Lists       | `list-row` `contact-row` `chat-bubble` `steps` `empty-state`                                                                                                                                       |
+| Cards       | `promo-card` `action-card` `media-card` `media-row` `booked-card` `place-card` `hero-card` `post-card` `comment-field` `upload-card` `add-card`                                                    |
+| Store       | `product-card` `product-banner` `cart-item` `cart-summary` `payment-card`                                                                                                                          |
+| Special     | `calendar` `waveform` `waveform-trimmer`                                                                                                                                                           |
+| Small parts | `like-button` `halo`                                                                                                                                                                               |
+| Charts      | `ring-progress` `donut-chart` `gauge` `progress-bar` `progress-stat` `line-chart` `bars` `stacked-bars` `range-bars` `diverging-bars` `pyramid-chart` `heatmap` `chart-card` `legend` `chart-plot` |
 
-![Marvie](https://s3-alpha.figma.com/hub/file/288263077/2c33864c-4d0e-4875-b2d4-f654c51e8c03-cover)
+## Add it to an Expo app
 
-Marvie is your top-notch multipurpose UI kit with bright and friendly colors. Full-featured and handy. Trendy and eye-catching. Created with care of designers and users.
+You need Expo SDK 58 and [Uniwind](https://docs.uniwind.dev/quickstart), which brings Tailwind 4 to
+React Native.
 
-Marvie means marvelous
+1. Put these lines at the top of `src/global.css`, and import that file in `src/app/_layout.tsx`:
 
-[Figma Community](https://www.figma.com/community/file/827876058453173134)
+   ```css
+   @import 'tailwindcss';
+   @import 'uniwind';
+   ```
+
+2. Create `metro.config.js` (Metro is React Native's bundler):
+
+   ```js
+   const { getDefaultConfig } = require('expo/metro-config');
+   const { withUniwindConfig } = require('uniwind/metro');
+
+   module.exports = withUniwindConfig(getDefaultConfig(__dirname), {
+     cssEntryFile: './src/global.css',
+     dtsFile: './src/uniwind-types.d.ts',
+   });
+   ```
+
+3. Create `components.json`. Do not run `shadcn init`: it adds web-only packages and theme CSS.
+
+   ```json
+   {
+     "$schema": "https://ui.shadcn.com/schema.json",
+     "style": "new-york",
+     "rsc": false,
+     "tsx": true,
+     "tailwind": { "config": "", "css": "src/global.css", "baseColor": "neutral", "cssVariables": true },
+     "aliases": {
+       "components": "@/components",
+       "ui": "@/components/ui",
+       "lib": "@/lib",
+       "utils": "@/lib/utils",
+       "hooks": "@/hooks"
+     },
+     "registries": { "@marvie": "http://localhost:4874/r/{name}.json" }
+   }
+   ```
+
+4. Add the theme once, then any component:
+
+   ```sh
+   npx shadcn@latest add @marvie/theme
+   npx shadcn@latest add @marvie/button @marvie/ring-progress
+   ```
+
+5. Some components also need native packages. The CLI prints which ones after it adds them. Install
+   them with Expo, not the shadcn CLI, so you get the versions your SDK supports. For everything:
+
+   ```sh
+   npx expo install react-native-svg react-native-reanimated react-native-worklets react-native-gesture-handler react-native-safe-area-context
+   ```
+
+6. Some components need something around your app, in `src/app/_layout.tsx`: `Sheet`, `TabBar` and
+   `SideMenu` need `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` and
+   `WaveformTrimmer` need `GestureHandlerRootView` from `react-native-gesture-handler`.
+
+Start the app once before type-checking (`npx expo start`): Expo and Uniwind generate the types for
+CSS imports and `className` on first run.
+
+The theme is now `src/lib/marvie-theme.css`. Edit it freely: adding more components does not touch it.
+
+## Make it yours
+
+Every component is a file in your app, so change whatever you like. For colours, edit
+`src/lib/marvie-theme.css`. Each variable has a light and a dark value:
+
+```css
+@variant light {
+  --color-primary: #3dd598;
+  --color-primary-start: #40df9f; /* buttons fade from this colour */
+  --color-primary-end: #3ed598; /* to this one */
+  --color-primary-foreground: #ffffff;
+}
+```
+
+Charts take their colours from `--color-chart-1` to `--color-chart-5`. All components also accept
+`className`, and what you pass wins over the component's own classes.
+
+### Accessibility
+
+Controls have names, roles and states for screen readers, and small ones have a larger touch area.
+Charts are read out as text. Two things to know:
+
+- **Contrast:** text on green is dark, about 6.5:1. The design has white there, which is only about 1.9:1.
+  Other pairs still follow the design and are weaker: white on yellow (1.6:1), on orange (2.1:1) and on red
+  (3.1:1), and green text on white (1.9:1). `--color-sunglow-foreground` and its siblings in the theme
+  change the text on each colour.
+- Listening to the components with TalkBack and VoiceOver has not been done yet.
+
+### Right to left
+
+Nothing to set up: the components follow the direction of the phone. In a browser React Native does not
+know the direction, so pass `rtl` to `SideMenu` and `Carousel` there.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for running the playground and adding a component.
+
+## Credits
+
+Code: [MIT](LICENSE). Design adapted from
+[Marvie iOS UI Kit](https://www.figma.com/community/file/827876058453173134) by Toma Li,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE).
