@@ -1,57 +1,49 @@
 # Contributing
 
-Use Node 24 (`nvm use`) and [Bun](https://bun.sh).
+Bug reports, fixes and new components are welcome. For anything big, such as a new component or a new
+dependency, open an issue first, so that you do not build something that will not be merged.
+
+## Set up
+
+You need Node 24 (`nvm use`) and [Bun](https://bun.sh). Then:
 
 ```sh
 bun install
-bun run playground       # the demo app, for Expo Go or a browser
-bun run registry:serve   # builds the registry and serves it on port 4874
-bun run typecheck && bun run lint && bun run test
-bun run check:clean-install   # installs every item into a new Expo app and type-checks it
-bun run site:build       # the website: the playground and the registry
+bun run playground
 ```
 
-CI runs the type-check, lint, tests and clean install on every pull request.
+Scan the code with Expo Go on a phone, or press `w` for a browser. The other commands are in
+[AGENTS.md](AGENTS.md#commands).
 
-## Add a component
+## From an idea to a release
 
-1. Write it in `registry/ui/` (or `cards/`, `charts/`). One file per component, and only what an app needs.
-2. Add it to `registry.json`.
-3. Give it a page in `apps/playground/src/demos/`.
-4. Test what it does in `registry/__tests__/`: find things by their role and name, as a screen reader does.
-5. Look at it in light, dark and right-to-left. The playground has a button for each.
-6. Add its name to the table in the README.
+1. **Branch** from `main` with a short name, such as `fix-chip-scroll`. Without write access, fork first.
+2. **Read the page for what you change**, in the [table in AGENTS.md](AGENTS.md#before-you-change-it-read-this).
+   To add a component, follow [these steps](docs/components.md#add-a-component).
+3. **Commit** small steps. The message says what the commit does, starting with a lowercase verb:
+   `add a stepper`, `fix the gap above the keyboard`.
+4. **Check** your work against [Done means](AGENTS.md#done-means).
+5. **Open a pull request** into `main` and fill in the template. GitHub runs the type-check, lint, tests
+   and a clean install into a new Expo app.
+6. **Merge** once the checks pass and a maintainer agrees.
+7. **Release**: merging publishes nothing. A maintainer does that, see [Releasing](docs/releasing.md).
 
-In the pull request, say where you tried it: Android, iOS or a browser. They do not behave the same.
+## Using a coding agent
 
-| Folder             | Contents                                      |
-| ------------------ | --------------------------------------------- |
-| `registry.json`    | the list of installable items                 |
-| `registry/`        | component source, which is what users receive |
-| `apps/playground/` | Expo app with a page for every component      |
+Agents read `AGENTS.md`, so there is nothing to set up. You are the author of what they write: read it,
+run it, and look at the result yourself.
 
-Rules for `registry.json`, each learned from a failure:
+## Changing a rule
 
-- Ship theme variables in `marvie-theme.css`, never in `cssVars` or nested `css`. The CLI writes both in
-  a form that leaves colours wrong on native without an error.
-- Do not list packages that Expo pins (such as `react-native-svg`) in `dependencies`. The CLI installs
-  their newest version instead of the one the SDK supports. Put the `npx expo install` line in `docs`.
-- List every `@/…` import in `registryDependencies` with its `@marvie/` name.
-- Do not make components depend on `@marvie/theme`, or users who edited their theme are asked to
-  overwrite it each time.
+The rules are not fixed. Change the row in the doc and, if there is one, its check in
+`scripts/check-repo.mjs` in the same pull request, and say why.
 
-Rules for components, so that they work in right-to-left apps:
+## Security
 
-- Use `ps-`, `me-`, `start-` and `text-start`, never `pl-`, `mr-`, `left-` and `text-left`.
-- Do not move things sideways with `translate-x`: it does not turn around. Animate `start` instead.
-- Text inputs need `android:rtl:text-right` as well as `text-start`.
-- Draw SVG charts from left to right and turn the whole drawing around with `rtl:-scale-x-100`. Labels
-  and touch areas are normal views, which turn around by themselves.
+The kit has no server and collects nothing. If you find a security problem, for example in the npm
+command, do not put the details in a public issue. Open one that only asks for a private contact.
 
-## Accessibility
+## Licence
 
-- Every control has an `accessibilityRole` and a name. An icon alone is not a name.
-- Say the state too: `accessibilityState={{ selected }}`, `checked` or `disabled`.
-- Touch areas are at least 48 by 48. Use `hitSlop` when the drawing is smaller.
-- A chart is an image with a sentence that says what it shows.
-- Animations stop when the phone asks for less motion. Reanimated does this by itself.
+What you contribute is published under the [MIT licence](LICENSE). Only add code, pictures and icons that
+you made or that may be used this way.
