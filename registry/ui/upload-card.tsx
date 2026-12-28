@@ -3,7 +3,7 @@ import { Pressable, type PressableProps, View } from 'react-native';
 import { Halo } from '@/components/ui/halo';
 import { UploadIcon } from '@/components/ui/icons';
 import { Text } from '@/components/ui/text';
-import { TONE_SOLID, type Tone, toneColor } from '@/lib/tones';
+import { TONE_ON, TONE_SOLID, type Tone, toneColor } from '@/lib/tones';
 import { cn } from '@/lib/utils';
 
 export type UploadCardProps = Omit<PressableProps, 'children' | 'className'> & {
@@ -28,10 +28,12 @@ export function UploadCard({
     <View
       className={cn('rounded-card px-6 pt-[26px] pb-8 shadow-card', TONE_SOLID[tone], className)}
     >
-      <Text className="text-white" variant="label">
+      <Text className={TONE_ON[tone]} variant="label">
         {title}
       </Text>
-      {description ? <Text className="mt-2 text-white leading-6">{description}</Text> : null}
+      {description ? (
+        <Text className={cn('mt-2 leading-6', TONE_ON[tone])}>{description}</Text>
+      ) : null}
       <Pressable
         accessibilityLabel={accessibilityLabel ?? title}
         accessibilityRole="button"

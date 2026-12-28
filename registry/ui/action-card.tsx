@@ -3,7 +3,7 @@ import { Pressable, type PressableProps, View } from 'react-native';
 
 import { PlayIcon } from '@/components/ui/icons';
 import { Text } from '@/components/ui/text';
-import { TONE_SOLID, type Tone, toneColor } from '@/lib/tones';
+import { TONE_ON, TONE_SOLID, type Tone, toneColor, toneOnColor } from '@/lib/tones';
 import { useThemeColors } from '@/lib/use-theme-color';
 import { cn } from '@/lib/utils';
 
@@ -36,7 +36,7 @@ export function ActionCard({
   ...props
 }: ActionCardProps) {
   // Icons from other libraries do not know the theme's names, so they get the colour itself.
-  const [color] = useThemeColors([toneColor(tone)]);
+  const [color, onColor] = useThemeColors([toneColor(tone), toneOnColor(tone)]);
 
   return (
     <Pressable
@@ -50,16 +50,16 @@ export function ActionCard({
       {...props}
     >
       <View className="min-h-[18px] flex-row items-center gap-2">
-        {Icon ? <Icon color="#ffffff" size={16} /> : null}
-        <Text className="shrink text-white" numberOfLines={1} variant="small">
+        {Icon ? <Icon color={onColor} size={16} /> : null}
+        <Text className={cn('shrink', TONE_ON[tone])} numberOfLines={1} variant="small">
           {label}
         </Text>
       </View>
       <View className="gap-2">
-        <Text className="font-semibold text-white" numberOfLines={2}>
+        <Text className={cn('font-semibold', TONE_ON[tone])} numberOfLines={2}>
           {title}
         </Text>
-        <Text className="text-white" numberOfLines={1} variant="small">
+        <Text className={TONE_ON[tone]} numberOfLines={1} variant="small">
           {description}
         </Text>
       </View>
@@ -67,7 +67,7 @@ export function ActionCard({
         <View className="h-9 w-9 items-center justify-center rounded-full bg-white">
           <ActionIcon color={color} size={16} />
         </View>
-        <Text className="shrink font-semibold text-white" numberOfLines={1}>
+        <Text className={cn('shrink font-semibold', TONE_ON[tone])} numberOfLines={1}>
           {actionLabel}
         </Text>
       </View>

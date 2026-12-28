@@ -23,6 +23,14 @@
   --color-royal-300: #755fe2;
   --color-royal-400: #6952dc;
 
+  /* Text on the full colours above. */
+  --color-coral-foreground: #ffffff;
+  --color-carrot-foreground: #ffffff;
+  --color-sunglow-foreground: #ffffff;
+  --color-meadow-foreground: #1a3b34;
+  --color-cobalt-foreground: #ffffff;
+  --color-royal-foreground: #ffffff;
+
   /* Behind cut-out product pictures. Light in both themes, so the text on top of it is dark in both. */
   --color-picture: #edf1fa;
   --color-picture-foreground: #1a3b34;
@@ -60,8 +68,8 @@
       --color-primary: #3dd598;
       --color-primary-start: #40df9f;
       --color-primary-end: #3ed598;
-      /* Follows Figma, but white on this green is only about 1.9:1. Use #1a3b34 for readable contrast. */
-      --color-primary-foreground: #ffffff;
+      /* Not white, as in Figma: white on this green is only about 1.9:1, and this is 6.5:1. */
+      --color-primary-foreground: #1a3b34;
       --color-secondary: #d4f5e9;
       --color-secondary-foreground: #3dd598;
       --color-muted: #edf1fa;
@@ -107,7 +115,7 @@
       --color-primary: #3dd598;
       --color-primary-start: #40df9f;
       --color-primary-end: #3ed598;
-      --color-primary-foreground: #ffffff;
+      --color-primary-foreground: #1a3b34;
       --color-secondary: #286053;
       --color-secondary-foreground: #3dd598;
       --color-muted: #30444e;

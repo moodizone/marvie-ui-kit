@@ -164,7 +164,7 @@
       "title": "Avatar",
       "description": "Picture with initials or an emoji as fallback.",
       "dependencies": ["@rn-primitives/avatar", "class-variance-authority"],
-      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "registryDependencies": ["@marvie/utils", "@marvie/tones", "@marvie/text"],
       "files": [
         {
           "path": "registry/ui/avatar.tsx",
@@ -731,7 +731,7 @@
       "type": "registry:ui",
       "title": "Cart summary",
       "description": "Total of a cart, with a delivery note.",
-      "registryDependencies": ["@marvie/utils", "@marvie/text"],
+      "registryDependencies": ["@marvie/utils", "@marvie/use-theme-color", "@marvie/text"],
       "files": [
         {
           "path": "registry/ui/cart-summary.tsx",

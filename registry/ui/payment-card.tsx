@@ -1,7 +1,7 @@
 import { View, type ViewProps } from 'react-native';
 
 import { Text } from '@/components/ui/text';
-import { TONE_DEEP, TONE_SOLID, type Tone } from '@/lib/tones';
+import { TONE_DEEP, TONE_ON, TONE_SOLID, type Tone } from '@/lib/tones';
 import { cn } from '@/lib/utils';
 
 export type PaymentCardProps = Omit<ViewProps, 'children'> & {
@@ -49,18 +49,20 @@ export function PaymentCard({
         )}
       />
       <View className="flex-row items-center justify-between">
-        <Text className="text-white" variant="label">
+        <Text className={TONE_ON[tone]} variant="label">
           {name}
         </Text>
         <View className="h-7 w-10 rounded-md bg-white/40" />
       </View>
       {/* The invisible mark keeps the digits in order in right-to-left text. */}
-      <Text className="text-white text-xl tracking-[2px]">{`\u200E•••• •••• •••• ${last4}`}</Text>
+      <Text
+        className={cn('text-xl tracking-[2px]', TONE_ON[tone])}
+      >{`\u200E•••• •••• •••• ${last4}`}</Text>
       <View className="flex-row justify-between gap-4">
-        <Text className="shrink text-white" numberOfLines={1} variant="small">
+        <Text className={cn('shrink', TONE_ON[tone])} numberOfLines={1} variant="small">
           {holder}
         </Text>
-        <Text className="text-white" variant="small">
+        <Text className={TONE_ON[tone]} variant="small">
           {expires}
         </Text>
       </View>

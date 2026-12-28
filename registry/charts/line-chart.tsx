@@ -99,6 +99,9 @@ export function LineChart({
             {point && value !== undefined ? (
               <Bubble
                 color={colors[selected.series] ?? 'transparent'}
+                onGreen={GREENS.includes(
+                  series[selected.series]?.color ?? chartColor(selected.series),
+                )}
                 point={point}
                 text={formatValue(value)}
                 width={width}
@@ -195,9 +198,18 @@ function Lines({ area, colors, height, lines, width }: LinesProps) {
   );
 }
 
-type BubbleProps = { color: string; point: ChartPoint; text: string; width: number };
+/** These colours of the theme are too light for white text. */
+const GREENS: ThemeColor[] = ['--color-chart-1', '--color-primary', '--color-meadow-300'];
 
-function Bubble({ color, point, text, width }: BubbleProps) {
+type BubbleProps = {
+  color: string;
+  onGreen: boolean;
+  point: ChartPoint;
+  text: string;
+  width: number;
+};
+
+function Bubble({ color, onGreen, point, text, width }: BubbleProps) {
   // Near an edge the bubble stays inside, and only its little arrow points at the value.
   const half = Math.max(31, text.length * 4 + 11);
   const center = Math.min(Math.max(point.x, half), Math.max(width - half, half));
@@ -214,7 +226,11 @@ function Bubble({ color, point, text, width }: BubbleProps) {
           width: half * 2,
         }}
       >
-        <Text className="text-white" numberOfLines={1} variant="small">
+        <Text
+          className={onGreen ? 'text-primary-foreground' : 'text-white'}
+          numberOfLines={1}
+          variant="small"
+        >
           {text}
         </Text>
       </View>

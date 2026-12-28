@@ -3,8 +3,8 @@ import { Pressable, View, type ViewProps } from 'react-native';
 
 import { Halo } from '@/components/ui/halo';
 import { Text } from '@/components/ui/text';
-import { TONE_DEEP, TONE_SOLID, TONE_TEXT, type Tone } from '@/lib/tones';
-import type { ThemeColor } from '@/lib/use-theme-color';
+import { TONE_DEEP, TONE_ON, TONE_SOLID, TONE_TEXT, type Tone, toneOnColor } from '@/lib/tones';
+import { useThemeColors } from '@/lib/use-theme-color';
 import { cn } from '@/lib/utils';
 
 export type PromoCardProps = Omit<ViewProps, 'children'> & {
@@ -41,7 +41,7 @@ export function PromoCard({
   ...props
 }: PromoCardProps) {
   const cardClassName = cn('min-h-[180px] rounded-card shadow-card', TONE_SOLID[tone], className);
-  const white: ThemeColor = '#ffffff';
+  const [onColor] = useThemeColors([toneOnColor(tone)]);
 
   const content = (
     <>
@@ -56,12 +56,12 @@ export function PromoCard({
 
       {align === 'center' ? (
         <View className="flex-1 items-center gap-1.5 px-6 py-[33px]">
-          {Icon ? <Icon color={white} size={22} /> : null}
-          <Text className="mt-1.5 text-center text-white" variant="label">
+          {Icon ? <Icon color={onColor} size={22} /> : null}
+          <Text className={cn('mt-1.5 text-center', TONE_ON[tone])} variant="label">
             {title}
           </Text>
           {description ? (
-            <Text className="text-center text-white leading-6">{description}</Text>
+            <Text className={cn('text-center leading-6', TONE_ON[tone])}>{description}</Text>
           ) : null}
         </View>
       ) : (
@@ -70,19 +70,22 @@ export function PromoCard({
             <View className="flex-row items-center gap-5">
               {Icon ? (
                 <View className="h-11 w-[45px] items-center justify-center rounded-lg bg-white/35">
-                  <Icon color={white} size={22} />
+                  <Icon color={onColor} size={22} />
                 </View>
               ) : null}
               <Text
                 className={cn(
-                  'shrink text-white leading-5',
+                  'shrink leading-5',
+                  TONE_ON[tone],
                   description ? 'font-bold' : 'max-w-24 font-semibold',
                 )}
               >
                 {title}
               </Text>
             </View>
-            {description ? <Text className="text-white leading-6">{description}</Text> : null}
+            {description ? (
+              <Text className={cn('leading-6', TONE_ON[tone])}>{description}</Text>
+            ) : null}
           </View>
           {actionLabel ? (
             <Pressable

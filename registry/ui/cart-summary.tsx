@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { View, type ViewProps } from 'react-native';
 
 import { Text } from '@/components/ui/text';
+import { useThemeColors } from '@/lib/use-theme-color';
 import { cn } from '@/lib/utils';
 
 export type CartSummaryProps = Omit<ViewProps, 'children'> & {
@@ -23,12 +24,14 @@ export function CartSummary({
   total,
   ...props
 }: CartSummaryProps) {
+  const [onPrimary] = useThemeColors(['--color-primary-foreground']);
+
   return (
     <View className={cn('flex-row items-center', className)} {...props}>
       <View className="w-[105px] ps-[18px]">
         {delivery ? (
           <View className="h-[67px] w-[69px] items-center justify-center gap-0.5 rounded-lg bg-primary">
-            {DeliveryIcon ? <DeliveryIcon color="#ffffff" size={22} /> : null}
+            {DeliveryIcon ? <DeliveryIcon color={onPrimary} size={22} /> : null}
             <Text className="font-bold text-primary-foreground" numberOfLines={1} variant="caption">
               {delivery}
             </Text>

@@ -125,8 +125,7 @@ export function PyramidChart({
               <View className="absolute inset-x-0" key={label} style={{ top: bottomOf(i) - 25 }}>
                 <View className="absolute items-center" style={{ start: center - 40, width: 80 }}>
                   <Text
-                    className={cn('font-bold', i < 3 ? 'text-white' : undefined)}
-                    style={i < 3 ? undefined : { color: fill }}
+                    className={cn('font-bold', i < 3 && 'text-primary-foreground')}
                     variant="small"
                   >
                     {value}

@@ -115,8 +115,10 @@ Charts take their colours from `--color-chart-1` to `--color-chart-5`. All compo
 Controls have names, roles and states for screen readers, and small ones have a larger touch area.
 Charts are read out as text. Two things to know:
 
-- **Contrast:** the default colours follow the design, and its white text on green is only about 1.9:1.
-  Set `--color-primary-foreground: #1a3b34` for text that is easy to read.
+- **Contrast:** text on green is dark, about 6.5:1. The design has white there, which is only about 1.9:1.
+  Other pairs still follow the design and are weaker: white on yellow (1.6:1), on orange (2.1:1) and on red
+  (3.1:1), and green text on white (1.9:1). `--color-sunglow-foreground` and its siblings in the theme
+  change the text on each colour.
 - Listening to the components with TalkBack and VoiceOver has not been done yet.
 
 ### Right to left

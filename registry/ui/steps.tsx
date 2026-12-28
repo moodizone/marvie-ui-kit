@@ -32,7 +32,7 @@ export function Steps({ className, current, doneLabel = 'done', items, ...props 
                   done ? 'bg-primary' : 'bg-chart-track',
                 )}
               >
-                {done ? <CheckIcon color="#ffffff" size={16} /> : null}
+                {done ? <CheckIcon color="--color-primary-foreground" size={16} /> : null}
               </View>
               {i < items.length - 1 ? (
                 <View

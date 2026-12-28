@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { ImageSourcePropType, ViewProps } from 'react-native';
 
 import { Text } from '@/components/ui/text';
+import { TONE_ON } from '@/lib/tones';
 import { cn } from '@/lib/utils';
 
 const avatarVariants = cva('items-center justify-center overflow-hidden', {
@@ -62,7 +63,7 @@ export function Avatar({
           <Text
             className={cn(
               'text-center',
-              tone === 'muted' ? 'text-foreground' : 'text-white',
+              tone === 'muted' ? 'text-foreground' : TONE_ON[tone ?? 'meadow'],
               size === 'sm' ? 'text-base' : 'text-2xl',
             )}
           >

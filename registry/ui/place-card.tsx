@@ -3,7 +3,7 @@ import { Pressable, View, type ViewProps } from 'react-native';
 
 import { ExpandIcon, StarIcon } from '@/components/ui/icons';
 import { Text } from '@/components/ui/text';
-import { TONE_SOLID, TONE_TEXT, type Tone, toneColor } from '@/lib/tones';
+import { TONE_ON, TONE_SOLID, TONE_TEXT, type Tone, toneColor, toneOnColor } from '@/lib/tones';
 import { useThemeColors } from '@/lib/use-theme-color';
 import { cn } from '@/lib/utils';
 
@@ -47,7 +47,7 @@ export function PlaceCard({
   ...props
 }: PlaceCardProps) {
   // Icons from other libraries do not know the theme's names, so they get the colour itself.
-  const [color] = useThemeColors([toneColor(tone)]);
+  const [color, onColor] = useThemeColors([toneColor(tone), toneOnColor(tone)]);
 
   return (
     <View
@@ -88,20 +88,22 @@ export function PlaceCard({
         ) : null}
       </View>
 
-      <Text className="mt-[26px] text-white" variant="label">
+      <Text className={cn('mt-[26px]', TONE_ON[tone])} variant="label">
         {title}
       </Text>
       <View className="mt-2 flex-row items-center gap-2">
         {rating ? (
           <View accessibilityLabel={ratingLabel} accessible className="flex-row items-center gap-1">
             <View className="-ms-0.5">
-              <StarIcon color="#ffffff" size={22} />
+              <StarIcon color={onColor} size={22} />
             </View>
-            <Text className="text-white">{rating}</Text>
+            <Text className={TONE_ON[tone]}>{rating}</Text>
           </View>
         ) : null}
-        {rating && description ? <View className="h-[3px] w-[3px] rounded-full bg-white" /> : null}
-        <Text className="shrink text-white" numberOfLines={1}>
+        {rating && description ? (
+          <View className="h-[3px] w-[3px] rounded-full" style={{ backgroundColor: onColor }} />
+        ) : null}
+        <Text className={cn('shrink', TONE_ON[tone])} numberOfLines={1}>
           {description}
         </Text>
       </View>
@@ -114,7 +116,7 @@ export function PlaceCard({
               </Text>
             </View>
           ) : null}
-          <Text className="font-bold text-white" variant="caption">
+          <Text className={cn('font-bold', TONE_ON[tone])} variant="caption">
             {distance}
           </Text>
         </View>
