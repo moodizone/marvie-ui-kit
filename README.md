@@ -31,6 +31,23 @@ themes and right-to-left layout are built in.
 You need Expo SDK 58 and [Uniwind](https://docs.uniwind.dev/quickstart), which brings Tailwind 4 to
 React Native.
 
+```sh
+npx marvie-ui-kit init
+npx marvie-ui-kit add button ring-progress
+```
+
+`init` creates the config files that are missing, installs Uniwind and adds the theme. It never replaces a
+config file you already have: it tells you what to add. `add` also installs the native packages a
+component needs. `npx marvie-ui-kit list` shows all of them.
+
+Some components need something around your app, in `src/app/_layout.tsx`: `Sheet`, `TabBar` and `SideMenu`
+need `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` and `WaveformTrimmer` need
+`GestureHandlerRootView` from `react-native-gesture-handler`.
+
+### Or do it by hand
+
+The same with only the shadcn CLI:
+
 1. Put these lines at the top of `src/global.css`, and import that file in `src/app/_layout.tsx`:
 
    ```css
@@ -83,10 +100,6 @@ React Native.
    ```sh
    npx expo install react-native-svg react-native-reanimated react-native-worklets react-native-gesture-handler react-native-safe-area-context
    ```
-
-6. Some components need something around your app, in `src/app/_layout.tsx`: `Sheet`, `TabBar` and
-   `SideMenu` need `SafeAreaProvider` from `react-native-safe-area-context`, and `Carousel` and
-   `WaveformTrimmer` need `GestureHandlerRootView` from `react-native-gesture-handler`.
 
 Start the app once before type-checking (`npx expo start`): Expo and Uniwind generate the types for
 CSS imports and `className` on first run.

@@ -16,7 +16,7 @@
     "registry:serve": "bun run registry:build && python3 -m http.server 4874 --bind 127.0.0.1 --directory public",
     "site:build": "bash scripts/build-site.sh",
     "typecheck": "bun run --cwd apps/playground typecheck",
-    "test": "bun run --cwd apps/playground test",
+    "test": "bun run --cwd apps/playground test && node --test packages/cli/cli.test.js",
     "lint": "biome check .",
     "format": "biome check --write .",
     "check:clean-install": "bash scripts/check-clean-install.sh"
